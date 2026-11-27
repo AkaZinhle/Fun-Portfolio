@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Project } from '../../types';
 import { ThinkingOrb } from '../effects/ThinkingOrb';
 import { SakugaButton } from '../effects/SakugaButton';
+import { assetUrl } from '../../utils/assetUrl';
 import { 
   X, 
   Github, 
@@ -368,7 +369,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   >
                     <div className="aspect-video w-full overflow-hidden bg-black/80">
                       <img
-                        src={shot.url}
+                        src={assetUrl(shot.url)}
                         alt={shot.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
@@ -412,7 +413,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           onClick={() => setSelectedImage(null)}
         >
           <img
-            src={selectedImage}
+            src={assetUrl(selectedImage)}
             alt="Fullscreen Preview"
             className="max-w-full max-h-[90vh] object-contain border-2 border-[#ff9a3c] shadow-2xl pixel-corners-lg"
           />

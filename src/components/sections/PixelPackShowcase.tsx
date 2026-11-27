@@ -3,6 +3,7 @@ import { PROJECTS } from '../../data/projects';
 import { Project } from '../../types';
 import { globalAnchorManager } from '../../environment/world/DOMAnchors';
 import { ChevronLeft, ChevronRight, Sparkles, RefreshCw, Volume2, VolumeX } from 'lucide-react';
+import { assetUrl } from '../../utils/assetUrl';
 
 interface PixelPackShowcaseProps {
   onSelectProject: (project: Project) => void;
@@ -1102,7 +1103,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                           {/* 3. Pixel-Bordered Art Window (Stretches edge-to-edge up to card border) */}
                           <div className="pk-art relative -mx-[14px] w-[calc(100%+28px)] h-[160px] sm:h-[170px] bg-[#0c0a2a] my-1 shrink-0 overflow-hidden">
                             <img
-                              src={project.heroImage}
+                              src={assetUrl(project.heroImage)}
                               alt={project.title}
                               draggable={false}
                               className="w-full h-full object-cover pointer-events-none select-none"

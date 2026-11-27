@@ -1,6 +1,7 @@
 import React from 'react';
 import { ThinkingOrb } from '../effects/ThinkingOrb';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { assetUrl } from '../../utils/assetUrl';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -88,7 +89,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="/assets/docs/CV_W.Rankin.pdf"
+                  href={assetUrl('assets/docs/CV_W.Rankin.pdf')}
                   download="CV_Wongai_Rankin.pdf"
                   className="inline-flex items-center gap-1.5 text-[#ff9a3c] hover:underline pt-1"
                 >

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ThinkingOrb } from '../effects/ThinkingOrb';
 import { Award, Briefcase, GraduationCap, Sparkles, Layers, Cpu, Database, Code2 } from 'lucide-react';
+import { assetUrl } from '../../utils/assetUrl';
 
 export type BookTab = 'skills' | 'experience' | 'education';
 
@@ -157,10 +158,10 @@ export const SkillBook: React.FC = () => {
   // 30 Inventory Skills for the 5x6 Grid
   const inventorySlots = [
     // Row 1
-    { name: 'Python', icon: '/assets/images/PythonLogo.png', level: 'Expert (7 Yrs)', desc: 'FastAPI, PyTorch, OpenCV, Mistral fine-tuning' },
-    { name: 'JavaScript', icon: '/assets/images/JSLogo.png', level: 'Expert (6 Yrs)', desc: 'ESNext, Canvas 2D/WebGL, reactive web applications' },
-    { name: 'HTML5', icon: '/assets/images/HTMLLogo.png', level: 'Expert (7 Yrs)', desc: 'Semantic structure, Canvas, Audio, Web APIs' },
-    { name: 'CSS3', icon: '/assets/images/CSSLogo.png', level: 'Expert (7 Yrs)', desc: 'Tailwind CSS, 3D Transforms, PBR Holo Shaders' },
+    { name: 'Python', icon: assetUrl('assets/images/PythonLogo.png'), level: 'Expert (7 Yrs)', desc: 'FastAPI, PyTorch, OpenCV, Mistral fine-tuning' },
+    { name: 'JavaScript', icon: assetUrl('assets/images/JSLogo.png'), level: 'Expert (6 Yrs)', desc: 'ESNext, Canvas 2D/WebGL, reactive web applications' },
+    { name: 'HTML5', icon: assetUrl('assets/images/HTMLLogo.png'), level: 'Expert (7 Yrs)', desc: 'Semantic structure, Canvas, Audio, Web APIs' },
+    { name: 'CSS3', icon: assetUrl('assets/images/CSSLogo.png'), level: 'Expert (7 Yrs)', desc: 'Tailwind CSS, 3D Transforms, PBR Holo Shaders' },
     { name: 'TypeScript', placeholder: 'TS', level: 'Expert (4 Yrs)', desc: 'Type-safe React 19, strict contracts & schemas' },
     // Row 2
     { name: 'C++', placeholder: 'C++', level: 'Advanced (3 Yrs)', desc: 'Systems programming, DSA, memory optimization' },

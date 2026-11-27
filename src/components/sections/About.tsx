@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PROFILE } from '../../data/profile';
 import { HoloCard } from '../effects/HoloCard';
 import { ThinkingOrb } from '../effects/ThinkingOrb';
+import { assetUrl } from '../../utils/assetUrl';
 import { 
   User, 
   Terminal, 
@@ -86,7 +87,7 @@ export const About: React.FC = () => {
                 )}
 
                 <img
-                  src={photoMode === 'real' ? '/assets/images/Me_real.png' : '/assets/images/Me_pixel.png'}
+                  src={photoMode === 'real' ? assetUrl('assets/images/Me_real.png') : assetUrl('assets/images/Me_pixel.png')}
                   alt="Wongai Rankin"
                   className={
                     photoMode === 'real'

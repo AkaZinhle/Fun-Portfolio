@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ThinkingOrb } from '../effects/ThinkingOrb';
 import { SakugaButton } from '../effects/SakugaButton';
 import { Sparkles, Volume2, VolumeX, FileDown, Github, Linkedin, Menu, X, EyeOff } from 'lucide-react';
+import { assetUrl } from '../../utils/assetUrl';
 
 interface NavbarProps {
   envEnabled: boolean;
@@ -141,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Linkedin className="w-4 h-4" />
             </a>
 
-            <a href="/assets/docs/CV_W.Rankin.pdf" download="CV_Wongai_Rankin.pdf">
+            <a href={assetUrl('assets/docs/CV_W.Rankin.pdf')} download="CV_Wongai_Rankin.pdf">
               <SakugaButton
                 variant="primary"
                 size="sm"
@@ -217,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <Linkedin className="w-4 h-4" />
                 </a>
               </div>
-              <a href="/assets/docs/CV_W.Rankin.pdf" download="CV_Wongai_Rankin.pdf">
+              <a href={assetUrl('assets/docs/CV_W.Rankin.pdf')} download="CV_Wongai_Rankin.pdf">
                 <SakugaButton variant="primary" size="sm" icon={<FileDown className="w-3.5 h-3.5" />}>
                   Download CV
                 </SakugaButton>

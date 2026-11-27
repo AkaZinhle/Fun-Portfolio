@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import { assetUrl } from '../../utils/assetUrl';
 
-const SPRITE = "/assets/images/robot-man.png";
+const SPRITE = assetUrl('assets/images/robot-man.png');
 const SPRITE_PX = 128;
 const SCREEN = { x: 75.5, y: 39.0, w: 55.0, h: 48.0 };
 

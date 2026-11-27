@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export const PROFILE = {
   name: 'Wongai (Zee) Rankin',
   preferredName: 'Wongai',
@@ -7,7 +9,7 @@ export const PROFILE = {
   email: 'Wongairank@gmail.com',
   github: 'https://github.com/AkaZinhle',
   linkedin: 'https://linkedin.com/in/wongai-rankin',
-  resumeUrl: '/assets/docs/CV_W.Rankin.pdf',
+  resumeUrl: assetUrl('assets/docs/CV_W.Rankin.pdf'),
   experienceYears: 7,
   educationSummary: "BSc (Hons) Computer Science (AI Specialisation) — Taylor's & UWE Dual Award (CGPA 3.49, Dean's List)",
   bio: `Final-year BSc Computer Science (Hons) student specializing in Artificial Intelligence with 7 years of hands-on programming experience and industry Work-Based Learning (WBL) exposure at Asrix BHD. 

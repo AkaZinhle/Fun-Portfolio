@@ -11,6 +11,7 @@ import { Contact } from './components/sections/Contact';
 import { ProjectModal } from './components/sections/ProjectModal';
 import { Project } from './types';
 import { Eye } from 'lucide-react';
+import { assetUrl } from './utils/assetUrl';
 
 export const App: React.FC = () => {
   const [envEnabled, setEnvEnabled] = useState(true);
@@ -22,7 +23,7 @@ export const App: React.FC = () => {
 
   // Initialize audio element
   useEffect(() => {
-    const audio = new Audio('/assets/audio/ambient.mp3');
+    const audio = new Audio(assetUrl('assets/audio/ambient.mp3'));
     audio.loop = true;
     audio.volume = 0.25;
     audioRef.current = audio;
