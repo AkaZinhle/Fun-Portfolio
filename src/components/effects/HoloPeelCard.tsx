@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback, memo } from 'react';
 import { Project } from '../../types';
 import { ThinkingOrb } from './ThinkingOrb';
 import { Eye } from 'lucide-react';
+import { assetUrl } from '../../utils/assetUrl';
 
 interface HoloPeelCardProps {
   project: Project;
@@ -230,7 +231,7 @@ const HoloPeelCardComponent: React.FC<HoloPeelCardProps> = ({
         {/* TOP ~74%: FULL PREVIEW IMAGE (Non-draggable so dragging on image rotates carousel) */}
         <div className="relative w-full h-[385px] overflow-hidden bg-[#1b1830] select-none">
           <img
-            src={project.heroImage}
+            src={assetUrl(project.heroImage)}
             alt={project.title}
             draggable={false}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none select-none"
