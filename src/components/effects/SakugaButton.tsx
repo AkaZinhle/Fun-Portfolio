@@ -86,7 +86,7 @@ export const SakugaButton: React.FC<SakugaButtonProps> = ({
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseLeave}
       className={`
-        relative inline-flex items-center justify-center font-medium font-sans
+        relative inline-flex items-center justify-center font-medium font-mono
         transition-all duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)]
         focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan/50
         disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none

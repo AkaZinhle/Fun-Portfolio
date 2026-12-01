@@ -317,7 +317,7 @@ export const UnifiedCanvas: React.FC<UnifiedCanvasProps> = ({
           const curAlpha = p.alpha * twinkle;
 
           if (p.type === 'glyph' && p.char) {
-            ctx.font = '10px "ByteBounce", monospace';
+            ctx.font = '10px "JetBrains Mono", monospace';
             ctx.fillStyle = p.color;
             ctx.globalAlpha = curAlpha * 0.6;
             ctx.fillText(p.char, p.x, p.y);

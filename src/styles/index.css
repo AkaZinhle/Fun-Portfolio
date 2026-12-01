@@ -4,20 +4,18 @@
 
 @layer base {
   html, body {
-    font-family: 'ByteBounce', monospace;
-    font-size: 19px;
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    -webkit-font-smoothing: none;
-    -moz-osx-font-smoothing: unset;
-    font-smooth: never;
-    text-rendering: optimizeSpeed;
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     color: #fbf1d4;
     background-color: #17285a;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Medodica', 'ByteBounce', monospace;
+    font-family: 'Medodica', monospace;
     letter-spacing: 0.04em;
     -webkit-font-smoothing: none;
     -moz-osx-font-smoothing: unset;
@@ -26,9 +24,9 @@
   }
 
   button, input, textarea, select {
-    font-family: 'ByteBounce', monospace;
-    -webkit-font-smoothing: none;
-    -moz-osx-font-smoothing: unset;
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -41,8 +39,8 @@
 }
 
 .font-pixel {
-  font-family: 'ByteBounce', monospace;
-  letter-spacing: 0.04em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  letter-spacing: 0.02em;
 }
 
 .font-display {
@@ -238,14 +236,14 @@ input[type=range] {
   position: fixed;
   left: 0;
   top: 0;
-  max-width: 240px;
+  max-width: 260px;
   padding: 8px 12px 6px;
   background: #fffbe9;
   color: #221b2e;
-  font-family: 'ByteBounce', monospace;
-  font-size: 20px;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
   pointer-events: none;
   opacity: 0;
   transform: scale(0.6);
@@ -408,15 +406,15 @@ input[type=range] {
 .rm-text {
   position: absolute;
   inset: 0;
-  padding: 26px 30px;
+  padding: 24px 28px;
   overflow-y: auto;
   scrollbar-width: none;
-  font-family: 'ByteBounce', monospace;
-  font-size: 24px;
-  line-height: 1.15;
-  letter-spacing: 0.04em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
   text-shadow: 1.5px 0 rgba(255, 40, 90, 0.45), -1.5px 0 rgba(40, 230, 255, 0.4), 0 0 7px var(--rm-fg, #72ff8e);
-  -webkit-font-smoothing: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 .rm-text::-webkit-scrollbar {
@@ -527,9 +525,9 @@ input[type=range] {
   align-items: center;
   gap: 14px;
   color: #15121b;
-  font-family: 'ByteBounce', monospace;
-  font-size: 20px;
-  letter-spacing: 0.08em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
   padding: 10px 6px 2px;
 }
 
@@ -546,7 +544,7 @@ input[type=range] {
 }
 
 @media (max-width: 560px) {
-  .rm-text { font-size: 20px; padding: 18px; }
+  .rm-text { font-size: 13px; padding: 18px; }
   .rm-foot span:nth-child(2) { display: none; }
 }
 

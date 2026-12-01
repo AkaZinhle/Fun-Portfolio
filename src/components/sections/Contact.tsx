@@ -96,7 +96,7 @@ export const Contact: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="text-base font-bold text-[#fbf1d4] hover:text-[#ff9a3c] transition-colors truncate font-display"
+                    className="text-base font-bold text-[#fbf1d4] hover:text-[#ff9a3c] transition-colors truncate font-mono"
                   >
                     {PROFILE.email}
                   </a>
