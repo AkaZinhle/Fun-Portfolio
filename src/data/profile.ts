@@ -20,7 +20,7 @@ Dedicated to building resilient, production-quality systems where backend machin
   stats: [
     { value: '7+', label: 'Years Coding', desc: 'Python, C++, Java, TypeScript' },
     { value: '3.49', label: 'Degree CGPA', desc: "Dean's List (August 2025)" },
-    { value: '3', label: 'Flagship AI Systems', desc: 'VoltStock, PCB AOI, Risses.ai' },
+    { value: '3', label: 'Flagship Systems', desc: 'VoltStock, PCB AOI, Risses.ai' },
     { value: '1', label: 'Dog', desc: 'Loyal Companion' }
   ]
 };

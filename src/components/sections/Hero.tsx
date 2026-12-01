@@ -57,13 +57,13 @@ export const Hero: React.FC = () => {
           {PROFILE.stats.map((stat, i) => (
             <div
               key={i}
-              className="p-3.5 bg-[#272343]/90 border border-[#4a4378] backdrop-blur-md hover:border-[#ff9a3c]/60 pixel-corners transition-all text-center flex flex-col items-center justify-center"
+              className="p-3 sm:p-3.5 bg-[#272343]/90 border border-[#4a4378] backdrop-blur-md hover:border-[#ff9a3c]/60 pixel-corners transition-all text-center flex flex-col items-center justify-center min-w-0"
             >
               <div className="text-2xl sm:text-3xl font-bold font-mono text-[#ff9a3c]">
                 {stat.value}
               </div>
-              <div className="text-sm sm:text-base font-medium text-[#fbf1d4] mt-0.5">{stat.label}</div>
-              <div className="text-xs sm:text-sm text-[#b8b0d4] truncate mt-0.5">{stat.desc}</div>
+              <div className="text-xs sm:text-sm font-medium text-[#fbf1d4] mt-0.5 whitespace-nowrap">{stat.label}</div>
+              <div className="text-[10px] sm:text-[11px] text-[#b8b0d4] mt-1 leading-snug text-center break-words max-w-full px-1">{stat.desc}</div>
             </div>
           ))}
         </div>

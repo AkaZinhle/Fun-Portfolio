@@ -161,7 +161,7 @@
   background: linear-gradient(135deg, #fbf1d4 15%, #ff9a3c 70%, #e8741a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(2px 0 0 #0c0a2a) drop-shadow(-2px 0 0 #0c0a2a) drop-shadow(0 2px 0 #0c0a2a) drop-shadow(0 -2px 0 #0c0a2a) drop-shadow(2px 2px 0 #0c0a2a) drop-shadow(-2px -2px 0 #0c0a2a) drop-shadow(0 6px 14px rgba(12, 10, 42, 0.95));
+  filter: drop-shadow(1px 0 0 #0c0a2a) drop-shadow(-1px 0 0 #0c0a2a) drop-shadow(0 1px 0 #0c0a2a) drop-shadow(0 -1px 0 #0c0a2a) drop-shadow(1px 1px 0 #0c0a2a) drop-shadow(-1px -1px 0 #0c0a2a) drop-shadow(0 4px 10px rgba(12, 10, 42, 0.85));
 }
 
 .text-gradient-pond {
