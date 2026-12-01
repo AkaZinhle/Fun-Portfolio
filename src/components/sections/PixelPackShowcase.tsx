@@ -33,9 +33,9 @@ interface Particle {
 }
 
 export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectProject }) => {
-  const [mode, setMode] = useState<'pack' | 'stack' | 'gallery'>('pack');
+  const [mode, setMode] = useState<'pack' | 'stack' | 'gallery'>('gallery');
   const [revealIndex, setRevealIndex] = useState<number>(0);
-  const [revealedCards, setRevealedCards] = useState<boolean[]>(Array(7).fill(false));
+  const [revealedCards, setRevealedCards] = useState<boolean[]>(Array(7).fill(true));
   const [galleryPos, setGalleryPos] = useState<number>(0);
   const [tearProgress, setTearProgress] = useState<number>(0);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
@@ -178,14 +178,65 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
     };
   }, []);
 
-  // Initialize and Render Pixel Pack Canvases & Card Textures
+  // 1. Initialize Stage Card Textures
   useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const STAR = [
+      '......x......', '......x......', '.....xxx.....', 'xxxxxxxxxxxxx',
+      '.xxxxxxxxxxx.', '..xxxxxxxxx..', '...xxxxxxx...', '...xxxxxxx...',
+      '..xxxx.xxxx..', '..xxx...xxx..', '.xx.......xx.'
+    ];
+
+    const bk = document.createElement('canvas');
+    bk.width = 8;
+    bk.height = 8;
+    const bg = bk.getContext('2d');
+    if (bg) {
+      bg.fillStyle = '#2e2080'; bg.fillRect(0, 0, 8, 8);
+      bg.fillStyle = '#4a38b8';
+      bg.fillRect(3, 0, 2, 2); bg.fillRect(0, 3, 2, 2);
+      bg.fillRect(6, 3, 2, 2); bg.fillRect(3, 6, 2, 2);
+      bg.fillStyle = '#7a66f0'; bg.fillRect(3, 3, 2, 2);
+    }
+
+    const sc = document.createElement('canvas');
+    sc.width = 13;
+    sc.height = 11;
+    const scCtx = sc.getContext('2d');
+    if (scCtx) {
+      STAR.forEach((r, j) => [...r].forEach((ch, i) => {
+        if (ch === 'x') {
+          scCtx.fillStyle = '#ffd24a';
+          scCtx.fillRect(i, j, 1, 1);
+        }
+      }));
+    }
+
+    const sp = document.createElement('canvas');
+    sp.width = 32;
+    sp.height = 32;
+    const sg = sp.getContext('2d');
+    if (sg) {
+      for (let i = 0; i < 26; i++) {
+        sg.fillStyle = ['#fff', '#fffbd0', '#bff'][i % 3];
+        sg.fillRect(Math.floor(Math.random() * 32), Math.floor(Math.random() * 32), 1, 1);
+      }
+    }
+
+    stage.style.setProperty('--bk', `url(${bk.toDataURL()})`);
+    stage.style.setProperty('--st', `url(${sc.toDataURL()})`);
+    stage.style.setProperty('--sp', `url(${sp.toDataURL()})`);
+  }, []);
+
+  // 2. Render Pixel Pack Canvases when in Pack Mode
+  useEffect(() => {
+    if (mode !== 'pack') return;
     const topCv = topCanvasRef.current;
     const bodyCv = bodyCanvasRef.current;
-    const stage = stageRef.current;
-    if (!topCv || !bodyCv || !stage) return;
+    if (!topCv || !bodyCv) return;
 
-    // 1. Pack Art
     const pa = document.createElement('canvas');
     pa.width = 96;
     pa.height = 132;
@@ -256,48 +307,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
     bodyCv.width = 96;
     bodyCv.height = 110;
     bodyCv.getContext('2d')?.drawImage(pa, 0, 22, 96, 110, 0, 0, 96, 110);
-
-    // 2. Textures for Card Backs and Foil Glint
-    const bk = document.createElement('canvas');
-    bk.width = 8;
-    bk.height = 8;
-    const bg = bk.getContext('2d');
-    if (bg) {
-      bg.fillStyle = '#2e2080'; bg.fillRect(0, 0, 8, 8);
-      bg.fillStyle = '#4a38b8';
-      bg.fillRect(3, 0, 2, 2); bg.fillRect(0, 3, 2, 2);
-      bg.fillRect(6, 3, 2, 2); bg.fillRect(3, 6, 2, 2);
-      bg.fillStyle = '#7a66f0'; bg.fillRect(3, 3, 2, 2);
-    }
-
-    const sc = document.createElement('canvas');
-    sc.width = 13;
-    sc.height = 11;
-    const scCtx = sc.getContext('2d');
-    if (scCtx) {
-      STAR.forEach((r, j) => [...r].forEach((ch, i) => {
-        if (ch === 'x') {
-          scCtx.fillStyle = '#ffd24a';
-          scCtx.fillRect(i, j, 1, 1);
-        }
-      }));
-    }
-
-    const sp = document.createElement('canvas');
-    sp.width = 32;
-    sp.height = 32;
-    const sg = sp.getContext('2d');
-    if (sg) {
-      for (let i = 0; i < 26; i++) {
-        sg.fillStyle = ['#fff', '#fffbd0', '#bff'][i % 3];
-        sg.fillRect(Math.floor(Math.random() * 32), Math.floor(Math.random() * 32), 1, 1);
-      }
-    }
-
-    stage.style.setProperty('--bk', `url(${bk.toDataURL()})`);
-    stage.style.setProperty('--st', `url(${sc.toDataURL()})`);
-    stage.style.setProperty('--sp', `url(${sp.toDataURL()})`);
-  }, []);
+  }, [mode]);
 
   // Particle Animation Loop
   useEffect(() => {
@@ -558,27 +568,28 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
     playTone(494, 0.1, 'square', 0.05, 0, 0.07);
   }, [playTone]);
 
-  // Original Carousel Layout Calculation from pixel-pack.html
+  // Adapted Carousel Layout Calculation from pixel-pack.html
   const computeGalleryLayout = useCallback((i: number, pos: number) => {
     const wide = typeof window !== 'undefined' ? window.innerWidth > 760 : true;
     const cw = wide ? 370 : 315;
     const d = i - pos;
     const a = Math.abs(d);
 
-    // Exact formula from pixel-pack.html:
-    // translate3d(d*cw*(wide?.62:.55)px, 0, -a*90px) rotateY(cl(-d*30,-60,60)deg) scale(max(.5, 1-a*.1))
-    const xTrans = Math.round(d * cw * (wide ? 0.62 : 0.55));
-    const zTrans = Math.round(-a * 90);
-    const rotY = Math.max(-60, Math.min(60, Math.round(-d * 30)));
-    const scale = Math.max(0.5, +(1 - a * 0.1).toFixed(3));
-    const opacity = a > 3.2 ? 0 : 1;
-    const zIndex = 80 - Math.round(a * 10);
+    // Proportional fan-out adapted from pixel-pack.html
+    const step = wide ? cw * 0.40 : cw * 0.34;
+    const xTrans = Math.round(d * step);
+    const zTrans = Math.round(-a * 75);
+    const rotY = Math.max(-55, Math.min(55, Math.round(-d * 22)));
+    const scale = Math.max(0.55, +(1 - a * 0.08).toFixed(3));
+    // Keep all 7 cards visible in 3D depth stack
+    const opacity = Math.max(0.25, +(1 - a * 0.11).toFixed(3));
+    const zIndex = 90 - Math.round(a * 10);
 
     return {
       transform: `translate3d(${xTrans}px, 0, ${zTrans}px) rotateY(${rotY}deg) scale(${scale})`,
       opacity,
       zIndex,
-      pointerEvents: opacity ? ('auto' as const) : ('none' as const),
+      pointerEvents: 'auto' as const,
     };
   }, []);
 
@@ -622,7 +633,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
       if (dragStartRef.current.moved) {
         const wide = window.innerWidth > 760;
         const cw = wide ? 370 : 315;
-        const newPos = Math.max(0, Math.min(6, dragStartRef.current.p - dx / (cw * 0.6)));
+        const newPos = Math.max(0, Math.min(6, dragStartRef.current.p - dx / (cw * 0.55)));
         galleryPosRef.current = newPos;
 
         if (!rafIdRef.current) {
@@ -679,13 +690,13 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
     });
 
     if (wasMoved) {
-      const snapped = Math.round(galleryPosRef.current);
+      const snapped = Math.max(0, Math.min(6, Math.round(galleryPosRef.current)));
       galleryPosRef.current = snapped;
       setGalleryPos(snapped);
       applyGalleryTransforms(snapped);
       playTone(500, 0.04, 'square', 0.04);
     } else {
-      // Tap or click without drag -> trigger card open / selection
+      // Tap or click without drag -> trigger card open / selection (per pixel-pack.html)
       const target = e.target as HTMLElement;
       const slotEl = target.closest('.pk-slot') as HTMLElement | null;
       if (slotEl && slotEl.dataset.idx !== undefined) {
@@ -697,38 +708,37 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
     }
   };
 
-  // Card click handler: clicking any card opens project details modal!
+  // Card click handler: clicking active card opens project modal; clicking side card brings it to center (per pixel-pack.html)
   const handleCardClick = (idx: number) => {
     if (mode === 'stack') {
       if (revealedCards[idx]) advanceStack();
       else flipCardInStack();
     } else if (mode === 'gallery') {
-      galleryPosRef.current = idx;
-      setGalleryPos(idx);
-      applyGalleryTransforms(idx);
-      onSelectProject(PROJECTS[idx]);
-      playTone(660, 0.06);
+      const active = Math.round(galleryPosRef.current);
+      if (idx === active) {
+        // Center card clicked -> open case study details
+        onSelectProject(PROJECTS[idx]);
+        playTone(660, 0.06);
+      } else {
+        // Side card clicked -> swing into center view
+        galleryPosRef.current = idx;
+        setGalleryPos(idx);
+        applyGalleryTransforms(idx);
+        playTone(500, 0.04, 'square', 0.04);
+      }
     }
   };
 
-  // Mouse wheel step navigation
+  // Handle window resize
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      if (mode !== 'gallery') return;
-      const delta = Math.sign(e.deltaY || e.deltaX);
-      const newPos = Math.max(0, Math.min(6, Math.round(galleryPosRef.current) + delta));
-      galleryPosRef.current = newPos;
-      setGalleryPos(newPos);
-      applyGalleryTransforms(newPos);
-      playTone(500, 0.04, 'square', 0.04);
+    const handleResize = () => {
+      if (mode === 'gallery') {
+        applyGalleryTransforms(galleryPosRef.current);
+      }
     };
-
-    stage.addEventListener('wheel', handleWheel, { passive: true });
-    return () => stage.removeEventListener('wheel', handleWheel);
-  }, [mode, applyGalleryTransforms, playTone]);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [mode, applyGalleryTransforms]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -785,7 +795,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
             Projects
           </h2>
 
-          <p className="text-sm sm:text-base text-[#b8b0d4] leading-relaxed font-mono text-glass-clarity">
+          <p className="text-sm sm:text-base text-[#faf8f5] leading-relaxed font-mono text-glass-clarity">
             {mode === 'pack' && 'Open your AI Systems Booster Pack to discover 7 flagship engineering projects.'}
             {mode === 'stack' && 'Tap each card to reveal its holographic schematic and specifications.'}
             {mode === 'gallery' && 'Drag or use arrows to browse the card carousel. Click any card to inspect full project details.'}
@@ -809,16 +819,6 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
           </button>
 
           {/* Mode Specific Action Buttons */}
-          {mode === 'pack' && (
-            <button
-              onClick={handleAutoTear}
-              className="px-4 py-2.5 bg-[#ff9a3c] hover:bg-[#e8741a] text-[#0c0a2a] font-bold text-xs uppercase tracking-wider font-mono flex items-center gap-1.5 transition-all cursor-pointer pixel-corners-sm shadow-md"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>TEAR PACK</span>
-            </button>
-          )}
-
           {mode === 'stack' && (
             <button
               onClick={handleSkipToGallery}
@@ -865,10 +865,10 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
               <button
                 onClick={handleNewPack}
                 title="Seal & Open New Pack"
-                className="ml-2 px-3 py-2 bg-[#352f5a] hover:bg-[#ff9a3c] text-[#fbf1d4] hover:text-[#0c0a2a] border border-[#4a4378] text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer pixel-corners-sm"
+                className="ml-2 px-3.5 py-2 bg-[#352f5a] hover:bg-[#ff9a3c] text-[#fbf1d4] hover:text-[#0c0a2a] border border-[#4a4378] text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer pixel-corners-sm"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>NEW PACK</span>
+                <span>OPEN NEW PACK</span>
               </button>
             </>
           )}
@@ -912,83 +912,106 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
         {/* 1. RETRO FOIL BOOSTER PACK                               */}
         {/* ======================================================== */}
         {mode === 'pack' && (
-          <div
-            ref={packRef}
-            onPointerDown={handlePointerDownPack}
-            onPointerMove={handlePointerMovePack}
-            onPointerUp={handlePointerUpPack}
-            onPointerCancel={handlePointerUpPack}
-            className="relative w-[270px] aspect-[96/132] cursor-grab active:cursor-grabbing touch-none select-none z-20 group"
-            style={{
-              animation: isRippedRef.current ? 'none' : 'pk-fl 3s steps(8) infinite',
-            }}
-          >
-            {/* Booster Casing with brightness & gold glow proportional to tear */}
+          <div className="relative flex flex-col items-center justify-center z-20">
+            {/* Direct Tear Guide above the pack */}
+            <div className="mb-4 flex items-center gap-2 px-4 py-2 bg-[#272343]/95 border-2 border-[#ff9a3c]/70 shadow-[0_0_20px_rgba(255,154,60,0.35)] pixel-corners-sm animate-pulse pointer-events-none">
+              <span className="text-xs sm:text-sm font-pixel font-bold uppercase tracking-wider text-[#ffd24a]">
+                Swipe across the top to tear ➔
+              </span>
+            </div>
+
             <div
-              className="absolute inset-0 transition-all duration-150"
+              ref={packRef}
+              onPointerDown={handlePointerDownPack}
+              onPointerMove={handlePointerMovePack}
+              onPointerUp={handlePointerUpPack}
+              onPointerCancel={handlePointerUpPack}
+              className="relative w-[270px] aspect-[96/132] cursor-grab active:cursor-grabbing touch-none select-none group"
               style={{
-                filter: `brightness(${1 + tearProgress * 0.7}) drop-shadow(0 0 ${tearProgress * 22}px #ffd24a)`,
+                animation: isRippedRef.current ? 'none' : 'pk-fl 3s steps(8) infinite',
               }}
             >
-              {/* Top Tear Strip Canvas */}
-              <canvas
-                ref={topCanvasRef}
-                className={`ptop absolute left-0 top-0 w-full image-pixelated ${
-                  isRippedRef.current ? 'gone' : ''
-                }`}
-                style={{
-                  transformOrigin: '100% 100%',
-                  transform: isRippedRef.current
-                    ? undefined
-                    : `translate(${tearProgress * 14}px, ${tearProgress * -10}px) rotate(${tearProgress * -9}deg)`,
-                }}
-              />
-
-              {/* Main Pack Body Canvas */}
-              <canvas
-                ref={bodyCanvasRef}
-                className={`pbody absolute left-0 top-[16.67%] w-full image-pixelated ${
-                  isRippedRef.current ? 'gone' : ''
-                }`}
-              />
-
-              {/* Pack Center Foil Badge */}
+              {/* Booster Casing with brightness & gold glow proportional to tear */}
               <div
-                className={`pt absolute inset-x-0 top-[48%] text-center text-[#fbf1d4] font-display pointer-events-none drop-shadow-[2px_2px_0_#2a1470] ${
-                  isRippedRef.current ? 'gone' : ''
-                }`}
+                className="absolute inset-0 transition-all duration-150"
+                style={{
+                  filter: `brightness(${1 + tearProgress * 0.7}) drop-shadow(0 0 ${tearProgress * 22}px #ffd24a)`,
+                }}
               >
-                <div className="text-xl tracking-wider font-bold">PORTFOLIO</div>
-                <div className="text-xs text-[#ffd24a] font-mono tracking-widest mt-1">SET 01 • 7 CARDS</div>
-              </div>
-
-              {/* Glowing Tear Seam */}
-              <div
-                className="seam absolute left-0 top-[calc(16.67%-2px)] h-[4px] bg-white pointer-events-none"
-                style={{
-                  width: `${tearProgress * 100}%`,
-                  boxShadow: `0 0 ${4 + tearProgress * 24}px 2px #ffd24a`,
-                  opacity: Math.min(1, tearProgress * 3),
-                }}
-              />
-
-              {/* Animated Guiding Hand Prompt */}
-              {tearProgress === 0 && (
-                <div
-                  className="hand absolute top-[calc(16.67%-6px)] left-0 w-[14%] h-[12px] bg-gradient-to-r from-transparent to-white pointer-events-none"
-                  style={{ animation: 'pk-hn 1.8s steps(14) infinite' }}
+                {/* Top Tear Strip Canvas */}
+                <canvas
+                  ref={topCanvasRef}
+                  className={`ptop absolute left-0 top-0 w-full image-pixelated ${
+                    isRippedRef.current ? 'gone' : ''
+                  }`}
+                  style={{
+                    transformOrigin: '100% 100%',
+                    transform: isRippedRef.current
+                      ? undefined
+                      : `translate(${tearProgress * 14}px, ${tearProgress * -10}px) rotate(${tearProgress * -9}deg)`,
+                  }}
                 />
-              )}
 
-              {/* Rainbow Holo Sheen Sweep */}
-              <div
-                className="absolute inset-0 pointer-events-none mix-blend-overlay opacity-40"
-                style={{
-                  background: 'linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.7) 50%, transparent 60%)',
-                  backgroundSize: '300% 100%',
-                  animation: 'pk-sh 3.2s linear infinite',
-                }}
-              />
+                {/* Main Pack Body Canvas */}
+                <canvas
+                  ref={bodyCanvasRef}
+                  className={`pbody absolute left-0 top-[16.67%] w-full image-pixelated ${
+                    isRippedRef.current ? 'gone' : ''
+                  }`}
+                />
+
+                {/* Pack Center Foil Badge */}
+                <div
+                  className={`pt absolute inset-x-0 top-[48%] text-center text-[#fbf1d4] font-display pointer-events-none drop-shadow-[2px_2px_0_#2a1470] ${
+                    isRippedRef.current ? 'gone' : ''
+                  }`}
+                >
+                  <div className="text-xl tracking-wider font-bold">PORTFOLIO</div>
+                  <div className="text-xs text-[#ffd24a] font-mono tracking-widest mt-1">SET 01 • 7 CARDS</div>
+                </div>
+
+                {/* Glowing Tear Seam */}
+                <div
+                  className="seam absolute left-0 top-[calc(16.67%-2px)] h-[4px] bg-white pointer-events-none"
+                  style={{
+                    width: `${tearProgress * 100}%`,
+                    boxShadow: `0 0 ${4 + tearProgress * 24}px 2px #ffd24a`,
+                    opacity: Math.min(1, tearProgress * 3),
+                  }}
+                />
+
+                {/* Animated Guiding Hand Prompt */}
+                {tearProgress === 0 && (
+                  <div
+                    className="hand absolute top-[calc(16.67%-6px)] left-0 w-[14%] h-[12px] bg-gradient-to-r from-transparent to-white pointer-events-none"
+                    style={{ animation: 'pk-hn 1.8s steps(14) infinite' }}
+                  />
+                )}
+
+                {/* Rainbow Holo Sheen Sweep */}
+                <div
+                  className="absolute inset-0 pointer-events-none mix-blend-overlay opacity-40"
+                  style={{
+                    background: 'linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.7) 50%, transparent 60%)',
+                    backgroundSize: '300% 100%',
+                    animation: 'pk-sh 3.2s linear infinite',
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Direct Auto-Tear Action directly below the pack */}
+            <div className="mt-5 flex flex-col items-center gap-1.5 z-30">
+              <button
+                onClick={handleAutoTear}
+                className="px-6 py-2.5 bg-[#ff9a3c] hover:bg-[#e8741a] text-[#0c0a2a] font-bold text-sm uppercase tracking-wider font-mono flex items-center gap-2 transition-all cursor-pointer pixel-corners shadow-lg hover:shadow-[0_0_20px_rgba(255,154,60,0.5)] active:scale-95"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>TEAR PACK</span>
+              </button>
+              <span className="text-xs font-mono text-[#b8b0d4]">
+                (or click pack to auto-open)
+              </span>
             </div>
           </div>
         )}

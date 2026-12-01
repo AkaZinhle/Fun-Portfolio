@@ -27,12 +27,12 @@ export const Hero: React.FC = () => {
 
       <div className="max-w-5xl mx-auto w-full flex flex-col items-center text-center space-y-6 z-10">
         {/* Status Badge (Job Role) */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-[#272343]/90 border border-[#4a4378] backdrop-blur-md pixel-corners-sm">
-          <span className="relative flex h-2.5 w-2.5">
+        <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-[#272343]/90 border border-[#4a4378] backdrop-blur-md pixel-corners-sm">
+          <span className="relative flex h-3 w-3">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d8ff7a] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#d8ff7a]" />
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#d8ff7a]" />
           </span>
-          <span className="text-xs sm:text-sm text-[#fbf1d4] tracking-wider font-pixel uppercase font-bold text-glass-clarity">
+          <span className="text-base sm:text-lg text-[#fbf1d4] tracking-wider font-pixel uppercase font-bold text-glass-clarity">
             AI Engineer | Machine Learning & Agentic Systems Specialist
           </span>
         </div>
@@ -42,7 +42,7 @@ export const Hero: React.FC = () => {
           <h1 className="text-[72px] sm:text-[90px] lg:text-[108px] font-bold tracking-tight text-[#fbf1d4] font-display text-canvas-floating leading-none">
             Wongai <span className="text-[#b8b0d4] font-normal">(Zee)</span> Rankin
           </h1>
-          <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-gradient-ember max-w-3xl mx-auto leading-tight">
+          <p className="text-xl sm:text-2xl lg:text-[25px] font-semibold text-gradient-ember max-w-2xl mx-auto leading-snug">
             Engineering autonomous intelligence from model weights to full-stack production.
           </p>
         </div>

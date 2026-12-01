@@ -397,7 +397,7 @@ export const SkillBook: React.FC = () => {
           Skills, Experience & Education
         </h2>
 
-        <p className="text-sm sm:text-base text-[#b8b0d4] leading-relaxed font-mono text-glass-clarity">
+        <p className="text-sm sm:text-base text-[#faf8f5] leading-relaxed font-mono text-glass-clarity">
           Click the bookmark tags to change sections
         </p>
       </div>

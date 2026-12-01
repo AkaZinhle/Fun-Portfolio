@@ -56,7 +56,7 @@ export const About: React.FC = () => {
           About me
         </h2>
 
-        <p className="text-sm sm:text-base text-[#b8b0d4] leading-relaxed font-mono text-glass-clarity">
+        <p className="text-sm sm:text-base text-[#faf8f5] leading-relaxed font-mono text-glass-clarity">
           Bridging rigorous academic research with 7 years of software development and industrial AI engineering.
         </p>
       </div>
@@ -126,9 +126,9 @@ export const About: React.FC = () => {
           </HoloCard>
         </div>
 
-        {/* Right Col: Narrative & Engineering Principles (7 cols) */}
-        <div className="lg:col-span-7 space-y-8">
-          <div className="space-y-4 text-base sm:text-lg text-[#fbf1d4] leading-relaxed font-mono font-light p-5 sm:p-6 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-glass-clarity">
+        {/* Right Col: Narrative (7 cols) */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="space-y-4 text-base sm:text-lg text-[#fbf1d4] leading-relaxed font-mono font-light p-6 sm:p-7 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-glass-clarity">
             <p>
               My journey in software engineering began over <strong className="text-[#ff9a3c] font-semibold">seven years ago</strong> with algorithmic problem-solving in Python and Java. Over time, that foundation expanded into deep specialization in machine learning, computer vision, and autonomous agentic systems.
             </p>
@@ -139,29 +139,33 @@ export const About: React.FC = () => {
               I believe the most impactful AI solutions are not isolated models running in Jupyter notebooks, but <strong className="text-[#ff9a3c] font-semibold">living, end-to-end architectures</strong> that orchestrate verified database tools (MCP), execute secure autonomous commerce (Google AP2), and deliver real-time insights to human users through responsive, intuitive interfaces.
             </p>
           </div>
+        </div>
+      </div>
 
-          {/* Principles Grid */}
-          <div className="space-y-3 pt-2">
-            <h4 className="text-xs sm:text-sm font-pixel uppercase tracking-wider text-[#b8b0d4] font-semibold">
-              Core Engineering Philosophy:
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {principles.map((pr, idx) => (
-                <div
-                  key={idx}
-                  className="editorial-card p-5 border-2 border-[#4a4378] bg-[#272343]/90 space-y-2 hover:border-[#ff9a3c] hover:bg-[#352f5a]/70 transition-all pixel-corners"
-                >
-                  <div className="flex items-center gap-2">
-                    {pr.icon}
-                    <h5 className="text-base sm:text-lg font-bold text-[#fbf1d4] font-display">{pr.title}</h5>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#b8b0d4] leading-relaxed font-mono font-light">
-                    {pr.desc}
-                  </p>
-                </div>
-              ))}
+      {/* 4 Horizontally Aligned Blocks for Core Engineering Philosophy */}
+      <div className="space-y-4 pt-4">
+        <div className="flex items-center gap-3">
+          <h4 className="text-sm sm:text-base font-pixel uppercase tracking-wider text-[#ffd24a] font-bold">
+            Core Engineering Philosophy:
+          </h4>
+          <div className="h-[2px] flex-1 bg-[#4a4378]/60" />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {principles.map((pr, idx) => (
+            <div
+              key={idx}
+              className="editorial-card p-5 border-2 border-[#4a4378] bg-[#272343]/90 space-y-2.5 hover:border-[#ff9a3c] hover:bg-[#352f5a]/70 transition-all pixel-corners flex flex-col justify-start"
+            >
+              <div className="flex items-center gap-2.5">
+                {pr.icon}
+                <h5 className="text-base sm:text-lg font-bold text-[#fbf1d4] font-display">{pr.title}</h5>
+              </div>
+              <p className="text-xs sm:text-sm text-[#b8b0d4] leading-relaxed font-mono font-light">
+                {pr.desc}
+              </p>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

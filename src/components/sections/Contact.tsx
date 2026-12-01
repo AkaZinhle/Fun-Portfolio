@@ -73,7 +73,7 @@ export const Contact: React.FC = () => {
           Contact and Collaborate
         </h2>
 
-        <p className="text-sm sm:text-base text-[#b8b0d4] leading-relaxed font-mono text-glass-clarity">
+        <p className="text-sm sm:text-base text-[#faf8f5] leading-relaxed font-mono text-glass-clarity">
           Open to full-time AI engineering roles, machine learning research, and technical consultations. Reach out via email, LinkedIn, or the message console below.
         </p>
       </div>
