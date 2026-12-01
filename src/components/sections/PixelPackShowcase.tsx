@@ -958,8 +958,8 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                   isRippedRef.current ? 'gone' : ''
                 }`}
               >
-                <div className="text-lg tracking-wider font-bold">PORTFOLIO</div>
-                <div className="text-[10px] text-[#ffd24a] font-mono tracking-widest mt-1">SET 01 • 7 CARDS</div>
+                <div className="text-xl tracking-wider font-bold">PORTFOLIO</div>
+                <div className="text-xs text-[#ffd24a] font-mono tracking-widest mt-1">SET 01 • 7 CARDS</div>
               </div>
 
               {/* Glowing Tear Seam */}
@@ -1074,8 +1074,8 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                             <div className="w-10 h-10 border border-[#ffd24a]/80 bg-[#1a1240]/80 flex items-center justify-center pixel-corners-sm shadow-[0_0_12px_rgba(255,210,74,0.5)] mb-2">
                               <Sparkles className="w-5 h-5 text-[#ffd24a]" />
                             </div>
-                            <span className="text-xs font-pixel font-bold tracking-widest text-[#ffd24a] uppercase">AI PACK</span>
-                            <span className="text-[10px] font-pixel text-[#b8b0d4] mt-0.5 uppercase tracking-wider">TAP TO REVEAL</span>
+                            <span className="text-sm font-pixel font-bold tracking-widest text-[#ffd24a] uppercase">AI PACK</span>
+                            <span className="text-xs font-pixel text-[#b8b0d4] mt-0.5 uppercase tracking-wider">TAP TO REVEAL</span>
                           </div>
                         </i>
                       </div>
@@ -1087,21 +1087,21 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                         <div className="pk-in">
                           {/* 1. Header: Name & Number */}
                           <div className="flex items-center justify-between pb-1 border-b border-[#4a4378] shrink-0">
-                            <span className="text-base font-bold font-display text-[#fbf1d4] truncate pr-2">
+                            <span className="text-lg font-bold font-display text-[#fbf1d4] truncate pr-2">
                               {project.title}
                             </span>
-                            <span className="text-xs font-mono font-bold shrink-0" style={{ color: meta.color }}>
+                            <span className="text-xs sm:text-sm font-mono font-bold shrink-0" style={{ color: meta.color }}>
                               {project.number}/07
                             </span>
                           </div>
 
                           {/* 2. Category Subtitle */}
-                          <div className="text-[11px] font-pixel font-bold uppercase tracking-wider text-[#ff9a3c] truncate shrink-0 -mt-0.5">
+                          <div className="text-xs sm:text-sm font-pixel font-bold uppercase tracking-wider text-[#ff9a3c] truncate shrink-0 -mt-0.5">
                             {project.category}
                           </div>
 
                           {/* 3. Pixel-Bordered Art Window (Stretches edge-to-edge up to card border) */}
-                          <div className="pk-art relative -mx-[14px] w-[calc(100%+28px)] h-[160px] sm:h-[170px] bg-[#0c0a2a] my-1 shrink-0 overflow-hidden">
+                          <div className="pk-art relative -mx-[14px] w-[calc(100%+28px)] h-[155px] sm:h-[165px] bg-[#0c0a2a] my-1 shrink-0 overflow-hidden">
                             <img
                               src={assetUrl(project.heroImage)}
                               alt={project.title}
@@ -1111,16 +1111,16 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                           </div>
 
                           {/* 4. Useful Information: Description Box (4 full lines) */}
-                          <div className="p-2.5 bg-[#0c0a2a]/80 border border-[#4a4378] text-xs font-mono font-light leading-relaxed text-[#d8cff5] pixel-corners-sm line-clamp-4 shrink-0 my-1">
+                          <div className="p-2.5 bg-[#0c0a2a]/80 border border-[#4a4378] text-xs sm:text-sm font-mono font-light leading-relaxed text-[#d8cff5] pixel-corners-sm line-clamp-4 shrink-0 my-1">
                             {project.problemStatement || project.tagline}
                           </div>
 
                           {/* 5. Decoupled Tech Stack Badges */}
-                          <div className="flex flex-wrap gap-1 max-h-[30px] overflow-hidden shrink-0 my-1">
+                          <div className="flex flex-wrap gap-1 max-h-[32px] overflow-hidden shrink-0 my-1">
                             {project.technologies.slice(0, 4).map(tech => (
                               <span
                                 key={tech}
-                                className="px-2 py-0.5 bg-[#272343] text-[#fbf1d4] border border-[#4a4378] text-[10px] font-mono pixel-corners-sm truncate max-w-[125px]"
+                                className="px-2.5 py-0.5 bg-[#272343] text-[#fbf1d4] border border-[#4a4378] text-xs font-mono pixel-corners-sm truncate max-w-[145px]"
                               >
                                 {tech}
                               </span>
@@ -1128,12 +1128,12 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                           </div>
 
                           {/* 6. Footer: Year on left, RARITY in BOTTOM-RIGHT corner */}
-                          <div className="flex items-center justify-between pt-1.5 border-t border-[#4a4378] text-[11px] font-mono mt-auto shrink-0">
-                            <span className="text-[#b8b0d4] text-[10px] font-mono">
+                          <div className="flex items-center justify-between pt-1.5 border-t border-[#4a4378] text-xs font-mono mt-auto shrink-0">
+                            <span className="text-[#b8b0d4] text-xs font-mono">
                               {project.timeline.split('–')[0].trim() || '2026'}
                             </span>
                             <span
-                              className="px-2.5 py-0.5 text-[10px] font-pixel font-bold uppercase tracking-wider text-[#0a0719] pixel-corners-sm shadow-sm"
+                              className="px-2.5 py-0.5 text-xs font-pixel font-bold uppercase tracking-wider text-[#0a0719] pixel-corners-sm shadow-sm"
                               style={{ background: meta.color }}
                             >
                               {meta.label}

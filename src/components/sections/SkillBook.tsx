@@ -117,7 +117,7 @@ export const RetroWindowsCard: React.FC<RetroWindowsCardProps> = ({ title, items
           top: '3.5%',
           left: '5%',
           width: '63%',
-          fontSize: 'clamp(8px, 1.1vw, 11px)',
+          fontSize: 'clamp(10px, 1.2vw, 13px)',
         }}
       >
         {title}
@@ -132,7 +132,7 @@ export const RetroWindowsCard: React.FC<RetroWindowsCardProps> = ({ title, items
           width: '78%',
           height: '81%',
           padding: '2px 3px',
-          fontSize: 'clamp(8px, 1.15vw, 11px)',
+          fontSize: 'clamp(9.5px, 1.2vw, 12.5px)',
           lineHeight: '1.25',
         }}
       >
@@ -527,7 +527,7 @@ export const SkillBook: React.FC = () => {
                               className="w-4 h-4 sm:w-6 sm:h-6 object-contain group-hover:scale-110 transition-transform"
                             />
                           ) : (
-                            <span className="text-[9px] sm:text-xs font-bold text-[#fbf1d4] group-hover:text-[#ff9a3c] transition-colors font-display select-none">
+                            <span className="text-xs sm:text-sm font-bold text-[#fbf1d4] group-hover:text-[#ff9a3c] transition-colors font-display select-none">
                               {slot.placeholder}
                             </span>
                           )}
@@ -537,7 +537,7 @@ export const SkillBook: React.FC = () => {
                   </div>
 
                   {/* Tooltip bar beneath grid */}
-                  <div className="absolute top-[101.5%] left-0 right-0 text-center text-[10px] sm:text-xs text-[#1b1830] font-bold truncate select-none px-1">
+                  <div className="absolute top-[101.5%] left-0 right-0 text-center text-xs sm:text-sm text-[#1b1830] font-bold truncate select-none px-1">
                     {hoveredSlot ? (
                       <span><strong className="text-[#ff9a3c]">{hoveredSlot.name}:</strong> <span className="text-[#1b1830] font-normal">{hoveredSlot.desc} ({hoveredSlot.level})</span></span>
                     ) : (
@@ -612,7 +612,7 @@ export const SkillBook: React.FC = () => {
                 {/* Left Page: Asrix BHD */}
                 <div className="w-full lg:w-[46%] h-full flex flex-col justify-start pt-1 pl-1 space-y-2">
                   <div className="space-y-0.5 pb-1 border-b-2 border-[#C89448]">
-                    <span className="text-[11px] px-2 py-0.5 rounded bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider">
+                    <span className="text-xs px-2.5 py-0.5 rounded bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider">
                       Industry Placement
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#3b3628]">
@@ -639,7 +639,7 @@ export const SkillBook: React.FC = () => {
                 {/* Right Page: GotGame */}
                 <div className="w-full lg:w-[46%] h-full flex flex-col justify-start pt-1 pr-1 space-y-2">
                   <div className="space-y-0.5 pb-1 border-b-2 border-[#C89448]">
-                    <span className="text-[11px] px-2 py-0.5 bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider pixel-corners-sm">
+                    <span className="text-xs px-2.5 py-0.5 bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider pixel-corners-sm">
                       Teaching & Instruction
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#3b3628]">
@@ -662,7 +662,6 @@ export const SkillBook: React.FC = () => {
                     ))}
                   </div>
                 </div>
-
               </div>
             )}
 
@@ -675,7 +674,7 @@ export const SkillBook: React.FC = () => {
                 {/* Left Page: Degree & Honors */}
                 <div className="w-full lg:w-[46%] h-full flex flex-col justify-start pt-1 pl-1 space-y-2">
                   <div className="space-y-0.5 pb-1 border-b-2 border-[#C89448]">
-                    <span className="text-[11px] px-2 py-0.5 bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider pixel-corners-sm">
+                    <span className="text-xs px-2.5 py-0.5 bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider pixel-corners-sm">
                       Dual Award Degree
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#3b3628]">
@@ -688,11 +687,11 @@ export const SkillBook: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-2 text-xs text-[#3b3628]">
                     <div className="p-2 bg-[#DFB368]/40 border border-[#C89448] pixel-corners-sm">
-                      <div className="text-[10px] text-[#756f45]">Standing</div>
+                      <div className="text-xs text-[#756f45]">Standing</div>
                       <div className="text-xl font-bold text-[#3b3628]">CGPA 3.49</div>
                     </div>
                     <div className="p-2 bg-[#DFB368]/40 border border-[#C89448] pixel-corners-sm">
-                      <div className="text-[10px] text-[#756f45]">Honours</div>
+                      <div className="text-xs text-[#756f45]">Honours</div>
                       <div className="text-xs sm:text-sm font-bold text-[#3b3628]">Dean's List 2025</div>
                     </div>
                   </div>
@@ -714,28 +713,28 @@ export const SkillBook: React.FC = () => {
                     <li className="p-1.5 bg-[#DFB368]/40 border border-[#C89448] flex items-center justify-between pixel-corners-sm">
                       <div>
                         <div className="font-bold text-[#3b3628]">CS50 Introduction to AI with Python</div>
-                        <div className="text-[10px] text-[#756f45]">Harvard University / edX (2024)</div>
+                        <div className="text-xs text-[#756f45]">Harvard University / edX (2024)</div>
                       </div>
                       <Award className="w-4 h-4 text-[#756f45]" />
                     </li>
                     <li className="p-1.5 bg-[#DFB368]/40 border border-[#C89448] flex items-center justify-between pixel-corners-sm">
                       <div>
                         <div className="font-bold text-[#3b3628]">AWS Certified Cloud Practitioner</div>
-                        <div className="text-[10px] text-[#756f45]">Amazon Web Services (2024)</div>
+                        <div className="text-xs text-[#756f45]">Amazon Web Services (2024)</div>
                       </div>
                       <Award className="w-4 h-4 text-[#756f45]" />
                     </li>
                     <li className="p-1.5 bg-[#DFB368]/40 border border-[#C89448] flex items-center justify-between pixel-corners-sm">
                       <div>
                         <div className="font-bold text-[#3b3628]">Oracle Java Foundations Certified</div>
-                        <div className="text-[10px] text-[#756f45]">Oracle Corporation (2023)</div>
+                        <div className="text-xs text-[#756f45]">Oracle Corporation (2023)</div>
                       </div>
                       <Award className="w-4 h-4 text-[#756f45]" />
                     </li>
                     <li className="p-1.5 bg-[#DFB368]/40 border border-[#C89448] flex items-center justify-between pixel-corners-sm">
                       <div>
                         <div className="font-bold text-[#3b3628]">Salesforce Certified Trailblazer</div>
-                        <div className="text-[10px] text-[#756f45]">Salesforce (2023)</div>
+                        <div className="text-xs text-[#756f45]">Salesforce (2023)</div>
                       </div>
                       <Award className="w-4 h-4 text-[#756f45]" />
                     </li>

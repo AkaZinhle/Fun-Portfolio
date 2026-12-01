@@ -81,6 +81,22 @@ export default {
         pixel: ['Medodica', 'monospace'],
         display: ['ByteBounce', 'monospace'],
       },
+      fontSize: {
+        '2xs': ['13px', { lineHeight: '1.3' }],
+        xs: ['15px', { lineHeight: '1.35' }],     // micro tags are now the size body base was (15px)
+        sm: ['17px', { lineHeight: '1.4' }],      // secondary body / sub-labels scaled up
+        base: ['19px', { lineHeight: '1.55' }],   // body base scaled up accordingly
+        lg: ['22px', { lineHeight: '1.45' }],     // lead / buttons scaled up accordingly
+        xl: ['26px', { lineHeight: '1.35' }],     // subheadings scaled up
+        '2xl': ['32px', { lineHeight: '1.25' }],  // card titles / stat numbers
+        '3xl': ['40px', { lineHeight: '1.2' }],   // major titles / tagline
+        '4xl': ['50px', { lineHeight: '1.15' }],  // section headers
+        '5xl': ['62px', { lineHeight: '1.1' }],   // display headings
+        '6xl': ['76px', { lineHeight: '1.05' }],  // large display
+        '7xl': ['90px', { lineHeight: '1.02' }],  // tablet hero title
+        '8xl': ['108px', { lineHeight: '1.0' }],  // 1.5x larger hero name title (desktop)
+        '9xl': ['128px', { lineHeight: '1.0' }],
+      },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'float': 'float 6s ease-in-out infinite',

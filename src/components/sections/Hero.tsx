@@ -25,7 +25,7 @@ export const Hero: React.FC = () => {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-cyan/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-violet/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center space-y-6 z-10">
+      <div className="max-w-5xl mx-auto w-full flex flex-col items-center text-center space-y-6 z-10">
         {/* Status Badge (Job Role) */}
         <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-[#272343]/90 border border-[#4a4378] backdrop-blur-md pixel-corners-sm">
           <span className="relative flex h-2.5 w-2.5">
@@ -38,32 +38,32 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Heading & Tagline */}
-        <div className="space-y-3">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#fbf1d4] font-display text-canvas-floating">
+        <div className="space-y-4">
+          <h1 className="text-[72px] sm:text-[90px] lg:text-[108px] font-bold tracking-tight text-[#fbf1d4] font-display text-canvas-floating leading-none">
             Wongai <span className="text-[#b8b0d4] font-normal">(Zee)</span> Rankin
           </h1>
-          <p className="text-2xl sm:text-3xl font-semibold text-gradient-ember max-w-2xl mx-auto">
+          <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-gradient-ember max-w-3xl mx-auto leading-tight">
             Engineering autonomous intelligence from model weights to full-stack production.
           </p>
         </div>
 
         {/* Short description paragraph (up to Asrix BHD) */}
-        <p className="text-[#fbf1d4] text-base sm:text-lg leading-relaxed max-w-2xl font-light p-4 sm:p-5 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-center mx-auto font-mono text-glass-clarity">
+        <p className="text-[#fbf1d4] text-base sm:text-lg leading-relaxed max-w-3xl font-light p-4 sm:p-5 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-center mx-auto font-mono text-glass-clarity">
           Final-year BSc Computer Science (Hons) specialist with <strong className="font-semibold text-[#fbf1d4]">7 years of programming experience</strong> and industry Work-Based Learning at <strong className="font-semibold text-[#fbf1d4]">Asrix BHD</strong>.
         </p>
 
         {/* Core Highlights Row (4 tag numbers) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 py-2 w-full max-w-3xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 py-2 w-full max-w-4xl mx-auto">
           {PROFILE.stats.map((stat, i) => (
             <div
               key={i}
-              className="p-3 sm:p-3.5 bg-[#272343]/90 border border-[#4a4378] backdrop-blur-md hover:border-[#ff9a3c]/60 pixel-corners transition-all text-center flex flex-col items-center justify-center min-w-0"
+              className="p-3.5 sm:p-4 bg-[#272343]/90 border border-[#4a4378] backdrop-blur-md hover:border-[#ff9a3c]/60 pixel-corners transition-all text-center flex flex-col items-center justify-center min-w-0 min-h-[115px]"
             >
-              <div className="text-2xl sm:text-3xl font-bold font-display text-[#ff9a3c]">
+              <div className="text-3xl sm:text-4xl font-bold font-display text-[#ff9a3c]">
                 {stat.value}
               </div>
-              <div className="text-xs sm:text-sm font-pixel tracking-wide text-[#fbf1d4] mt-0.5 whitespace-nowrap uppercase font-bold">{stat.label}</div>
-              <div className="text-[10px] sm:text-[11px] font-mono text-[#b8b0d4] mt-1 leading-snug text-center break-words max-w-full px-1">{stat.desc}</div>
+              <div className="text-xs sm:text-sm font-pixel tracking-wide text-[#fbf1d4] mt-1 whitespace-nowrap uppercase font-bold">{stat.label}</div>
+              <div className="text-xs font-mono text-[#b8b0d4] mt-1 leading-snug text-center break-words max-w-full px-1">{stat.desc}</div>
             </div>
           ))}
         </div>

@@ -117,8 +117,8 @@ export const About: React.FC = () => {
 
               {/* Caption & Location Details */}
               <div className="space-y-1 text-center pt-2">
-                <h3 className="text-xl font-bold text-[#fbf1d4] font-display">Wongai (Zee) Rankin</h3>
-                <p className="text-xs font-mono text-[#b8b0d4]">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#fbf1d4] font-display">Wongai (Zee) Rankin</h3>
+                <p className="text-xs sm:text-sm font-mono text-[#b8b0d4]">
                   AI Engineer • Dual Award CS (Hons) • Dean's List
                 </p>
               </div>
@@ -128,7 +128,7 @@ export const About: React.FC = () => {
 
         {/* Right Col: Narrative & Engineering Principles (7 cols) */}
         <div className="lg:col-span-7 space-y-8">
-          <div className="space-y-4 text-sm sm:text-base text-[#fbf1d4] leading-relaxed font-mono font-light p-5 sm:p-6 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-glass-clarity">
+          <div className="space-y-4 text-base sm:text-lg text-[#fbf1d4] leading-relaxed font-mono font-light p-5 sm:p-6 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-glass-clarity">
             <p>
               My journey in software engineering began over <strong className="text-[#ff9a3c] font-semibold">seven years ago</strong> with algorithmic problem-solving in Python and Java. Over time, that foundation expanded into deep specialization in machine learning, computer vision, and autonomous agentic systems.
             </p>
@@ -153,9 +153,9 @@ export const About: React.FC = () => {
                 >
                   <div className="flex items-center gap-2">
                     {pr.icon}
-                    <h5 className="text-sm sm:text-base font-bold text-[#fbf1d4] font-display">{pr.title}</h5>
+                    <h5 className="text-base sm:text-lg font-bold text-[#fbf1d4] font-display">{pr.title}</h5>
                   </div>
-                  <p className="text-xs text-[#b8b0d4] leading-relaxed font-mono font-light">
+                  <p className="text-xs sm:text-sm text-[#b8b0d4] leading-relaxed font-mono font-light">
                     {pr.desc}
                   </p>
                 </div>

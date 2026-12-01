@@ -1368,7 +1368,7 @@ export const PixelValleyCanvas: React.FC<PixelValleyCanvasProps> = ({ enabled = 
       {/* Subtle Living World Clock, Region & Population HUD in bottom-left */}
       <div
         ref={hudRef}
-        className="fixed bottom-2.5 left-3 z-10 text-[11px] font-mono text-[#fbf1d4] bg-[#272343]/90 px-3 py-1 border-2 border-[#4a4378] shadow-[3px_3px_0_#0c0a2a] pixel-corners-sm pointer-events-none select-none tracking-wider drop-shadow-md hidden sm:block"
+        className="fixed bottom-2.5 left-3 z-10 text-xs font-mono text-[#fbf1d4] bg-[#272343]/90 px-3 py-1.5 border-2 border-[#4a4378] shadow-[3px_3px_0_#0c0a2a] pixel-corners-sm pointer-events-none select-none tracking-wider drop-shadow-md hidden sm:block"
       />
     </>
   );

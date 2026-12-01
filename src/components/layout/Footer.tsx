@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
                 <ThinkingOrb state="breathing" size={24} theme="amber" />
               </div>
               <div>
-                <h3 className="font-bold text-[#fbf1d4] text-lg tracking-tight font-display">Wongai (Zee) Rankin</h3>
+                <h3 className="font-bold text-[#fbf1d4] text-xl sm:text-2xl tracking-tight font-display">Wongai (Zee) Rankin</h3>
                 <p className="text-xs sm:text-sm font-pixel font-bold uppercase tracking-wide text-[#ff9a3c]">AI Engineer | Machine Learning & Agentic Systems</p>
               </div>
             </div>
@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
 
           {/* Col 2: Navigation */}
           <div className="space-y-3">
-            <h4 className="text-sm uppercase tracking-wider text-[#fbf1d4] font-bold font-display">Navigation</h4>
+            <h4 className="text-base uppercase tracking-wider text-[#fbf1d4] font-bold font-display">Navigation</h4>
             <ul className="space-y-2 text-xs sm:text-sm font-mono text-[#b8b0d4]">
               <li><a href="#projects" className="hover:text-[#ff9a3c] transition-colors">Selected Work</a></li>
               <li><a href="#capabilities" className="hover:text-[#ff9a3c] transition-colors">Technical Capabilities</a></li>
@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
 
           {/* Col 3: Direct Connect & Links */}
           <div className="space-y-3">
-            <h4 className="text-sm uppercase tracking-wider text-[#fbf1d4] font-bold font-display">Connect</h4>
+            <h4 className="text-base uppercase tracking-wider text-[#fbf1d4] font-bold font-display">Connect</h4>
             <ul className="space-y-2 text-xs sm:text-sm font-mono text-[#b8b0d4]">
               <li>
                 <a

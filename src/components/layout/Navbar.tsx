@@ -56,10 +56,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <ThinkingOrb state="breathing" size={26} theme="cyan" />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-lg tracking-tight text-[#fbf1d4] group-hover:text-[#ff9a3c] transition-colors duration-200 font-display">
+            <span className="font-bold text-lg sm:text-xl tracking-tight text-[#fbf1d4] group-hover:text-[#ff9a3c] transition-colors duration-200 font-display">
               Wongai Rankin
             </span>
-            <span className="text-[11px] font-pixel text-[#ff9a3c] -mt-1 tracking-wider uppercase font-bold">
+            <span className="text-xs font-pixel text-[#ff9a3c] -mt-0.5 tracking-wider uppercase font-bold">
               AI Engineer
             </span>
           </div>

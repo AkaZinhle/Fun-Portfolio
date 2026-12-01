@@ -96,7 +96,7 @@ export const App: React.FC = () => {
           >
             <Eye className="w-4 h-4 text-[#ff9a3c] group-hover:scale-110 transition-transform" />
             <span className="text-xs font-mono font-bold tracking-wider">SHOW FOREGROUND</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 bg-[#1b1830] text-[#b8b0d4] border border-[#4a4378] pixel-corners-sm">
+            <span className="text-xs font-mono px-1.5 py-0.5 bg-[#1b1830] text-[#b8b0d4] border border-[#4a4378] pixel-corners-sm">
               H
             </span>
           </button>
