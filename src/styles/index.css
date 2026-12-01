@@ -15,7 +15,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Medodica', monospace;
+    font-family: 'ByteBounce', monospace;
     letter-spacing: 0.04em;
     -webkit-font-smoothing: none;
     -moz-osx-font-smoothing: unset;
@@ -38,14 +38,57 @@
   image-rendering: crisp-edges;
 }
 
-.font-pixel {
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  letter-spacing: 0.02em;
+/* Tier 1: Bold 16-Bit Display (Headings & Major Titles) */
+.font-display {
+  font-family: 'ByteBounce', monospace;
+  letter-spacing: 0.04em;
 }
 
-.font-display {
+/* Tier 2: Retro Pixel UI (Badges, Eyebrows, Tabs, Buttons, Micro-Copy) */
+.font-pixel {
   font-family: 'Medodica', monospace;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+}
+
+/* Tier 3: High-Legibility Technical Monospace (Body, Descriptions, Inputs, Data) */
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  letter-spacing: 0.015em;
+}
+
+/* ======================================================== */
+/* 4 BACKGROUND CONTRAST & CLARITY STYLES                   */
+/* ======================================================== */
+
+/* Context 1: Dark Blue Opaque Background (#1b1830 / #272343) */
+.text-opaque-heading {
+  text-shadow: 2px 2px 0 #0c0a2a, -1px -1px 0 #0c0a2a, 1px -1px 0 #0c0a2a, -1px 1px 0 #0c0a2a;
+}
+
+/* Context 2: Orange / Ember Action Background (#ff9a3c / #e8741a) */
+.text-on-ember {
+  color: #0c0a2a !important;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Context 3: Foggy Glass Effect Background (backdrop-blur-md) */
+.text-glass-clarity {
+  text-shadow: 0 1px 2px rgba(12, 10, 42, 0.75), 0 2px 8px rgba(12, 10, 42, 0.45);
+}
+
+/* Context 4: No Background (Floating directly over dynamic light/dark canvas) */
+.text-canvas-floating {
+  filter: drop-shadow(1px 0 0 #0c0a2a)
+          drop-shadow(-1px 0 0 #0c0a2a)
+          drop-shadow(0 1px 0 #0c0a2a)
+          drop-shadow(0 -1px 0 #0c0a2a)
+          drop-shadow(1px 1px 0 #0c0a2a)
+          drop-shadow(-1px -1px 0 #0c0a2a)
+          drop-shadow(0 4px 10px rgba(12, 10, 42, 0.85));
 }
 
 /* Pixel-Perfect Glass Card with Cyber-Border */
@@ -365,7 +408,7 @@ input[type=range] {
   justify-content: space-between;
   align-items: center;
   color: #15121b;
-  font-family: 'Medodica', monospace;
+  font-family: 'ByteBounce', monospace;
   font-size: 22px;
   letter-spacing: 0.08em;
   padding: 4px 6px 8px;

@@ -46,17 +46,17 @@ export const About: React.FC = () => {
       {/* Section Header */}
       <div className="space-y-4 max-w-3xl p-5 sm:p-6 bg-[#272343]/88 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs px-2.5 py-1 bg-[#ff9a3c]/20 text-[#ff9a3c] border border-[#ff9a3c]/50 uppercase tracking-widest font-semibold pixel-corners-sm">
+          <span className="font-pixel text-xs sm:text-sm px-2.5 py-1 bg-[#ff9a3c]/20 text-[#ff9a3c] border border-[#ff9a3c]/50 uppercase tracking-widest font-semibold pixel-corners-sm">
             Philosophy & Bio
           </span>
           <div className="h-[1px] w-12 bg-[#ff9a3c]/40" />
         </div>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#fbf1d4] font-display">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#fbf1d4] font-display text-opaque-heading">
           About me
         </h2>
 
-        <p className="text-sm sm:text-base text-[#fbf1d4] leading-relaxed font-light">
+        <p className="text-sm sm:text-base text-[#b8b0d4] leading-relaxed font-mono text-glass-clarity">
           Bridging rigorous academic research with 7 years of software development and industrial AI engineering.
         </p>
       </div>
@@ -128,7 +128,7 @@ export const About: React.FC = () => {
 
         {/* Right Col: Narrative & Engineering Principles (7 cols) */}
         <div className="lg:col-span-7 space-y-8">
-          <div className="space-y-4 text-sm sm:text-base text-[#fbf1d4] leading-relaxed font-light p-5 sm:p-6 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl">
+          <div className="space-y-4 text-sm sm:text-base text-[#fbf1d4] leading-relaxed font-mono font-light p-5 sm:p-6 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-glass-clarity">
             <p>
               My journey in software engineering began over <strong className="text-[#ff9a3c] font-semibold">seven years ago</strong> with algorithmic problem-solving in Python and Java. Over time, that foundation expanded into deep specialization in machine learning, computer vision, and autonomous agentic systems.
             </p>
@@ -142,7 +142,7 @@ export const About: React.FC = () => {
 
           {/* Principles Grid */}
           <div className="space-y-3 pt-2">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-[#b8b0d4] font-semibold">
+            <h4 className="text-xs sm:text-sm font-pixel uppercase tracking-wider text-[#b8b0d4] font-semibold">
               Core Engineering Philosophy:
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -153,9 +153,9 @@ export const About: React.FC = () => {
                 >
                   <div className="flex items-center gap-2">
                     {pr.icon}
-                    <h5 className="text-sm font-bold text-[#fbf1d4] font-display">{pr.title}</h5>
+                    <h5 className="text-sm sm:text-base font-bold text-[#fbf1d4] font-display">{pr.title}</h5>
                   </div>
-                  <p className="text-xs text-[#b8b0d4] leading-relaxed font-light">
+                  <p className="text-xs text-[#b8b0d4] leading-relaxed font-mono font-light">
                     {pr.desc}
                   </p>
                 </div>

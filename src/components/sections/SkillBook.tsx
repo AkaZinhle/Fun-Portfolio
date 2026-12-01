@@ -387,17 +387,17 @@ export const SkillBook: React.FC = () => {
       {/* Section Header */}
       <div className="space-y-4 max-w-3xl p-5 sm:p-6 bg-[#272343]/88 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl">
         <div className="flex items-center gap-2.5">
-          <span className="text-sm px-3.5 py-1.5 bg-[#ff9a3c]/20 text-[#ff9a3c] border border-[#ff9a3c]/50 uppercase tracking-widest font-bold pixel-corners-sm">
+          <span className="font-pixel text-xs sm:text-sm px-3.5 py-1.5 bg-[#ff9a3c]/20 text-[#ff9a3c] border border-[#ff9a3c]/50 uppercase tracking-widest font-bold pixel-corners-sm">
             The Living Codex
           </span>
           <div className="h-[2px] w-16 bg-[#ff9a3c]/40" />
         </div>
 
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#fbf1d4] font-display">
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#fbf1d4] font-display text-opaque-heading">
           Skills, Experience & Education
         </h2>
 
-        <p className="text-lg sm:text-xl text-[#fbf1d4] leading-relaxed font-light">
+        <p className="text-sm sm:text-base text-[#b8b0d4] leading-relaxed font-mono text-glass-clarity">
           Click the bookmark tags to change sections
         </p>
       </div>

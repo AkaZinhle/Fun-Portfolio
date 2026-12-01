@@ -32,14 +32,14 @@ export const Hero: React.FC = () => {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d8ff7a] opacity-75" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#d8ff7a]" />
           </span>
-          <span className="text-sm sm:text-base text-[#fbf1d4] tracking-wide font-mono">
+          <span className="text-xs sm:text-sm text-[#fbf1d4] tracking-wider font-pixel uppercase font-bold text-glass-clarity">
             AI Engineer | Machine Learning & Agentic Systems Specialist
           </span>
         </div>
 
         {/* Heading & Tagline */}
         <div className="space-y-3">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#fbf1d4] font-display">
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#fbf1d4] font-display text-canvas-floating">
             Wongai <span className="text-[#b8b0d4] font-normal">(Zee)</span> Rankin
           </h1>
           <p className="text-2xl sm:text-3xl font-semibold text-gradient-ember max-w-2xl mx-auto">
@@ -48,7 +48,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Short description paragraph (up to Asrix BHD) */}
-        <p className="text-[#fbf1d4] text-lg sm:text-xl leading-relaxed max-w-2xl font-light p-4 sm:p-5 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-center mx-auto">
+        <p className="text-[#fbf1d4] text-base sm:text-lg leading-relaxed max-w-2xl font-light p-4 sm:p-5 bg-[#272343]/92 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl text-center mx-auto font-mono text-glass-clarity">
           Final-year BSc Computer Science (Hons) specialist with <strong className="font-semibold text-[#fbf1d4]">7 years of programming experience</strong> and industry Work-Based Learning at <strong className="font-semibold text-[#fbf1d4]">Asrix BHD</strong>.
         </p>
 
@@ -59,11 +59,11 @@ export const Hero: React.FC = () => {
               key={i}
               className="p-3 sm:p-3.5 bg-[#272343]/90 border border-[#4a4378] backdrop-blur-md hover:border-[#ff9a3c]/60 pixel-corners transition-all text-center flex flex-col items-center justify-center min-w-0"
             >
-              <div className="text-2xl sm:text-3xl font-bold font-mono text-[#ff9a3c]">
+              <div className="text-2xl sm:text-3xl font-bold font-display text-[#ff9a3c]">
                 {stat.value}
               </div>
-              <div className="text-xs sm:text-sm font-medium text-[#fbf1d4] mt-0.5 whitespace-nowrap">{stat.label}</div>
-              <div className="text-[10px] sm:text-[11px] text-[#b8b0d4] mt-1 leading-snug text-center break-words max-w-full px-1">{stat.desc}</div>
+              <div className="text-xs sm:text-sm font-pixel tracking-wide text-[#fbf1d4] mt-0.5 whitespace-nowrap uppercase font-bold">{stat.label}</div>
+              <div className="text-[10px] sm:text-[11px] font-mono text-[#b8b0d4] mt-1 leading-snug text-center break-words max-w-full px-1">{stat.desc}</div>
             </div>
           ))}
         </div>

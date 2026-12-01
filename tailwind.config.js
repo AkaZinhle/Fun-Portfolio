@@ -78,8 +78,8 @@ export default {
       fontFamily: {
         sans: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
         mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-        pixel: ['JetBrains Mono', 'monospace'],
-        display: ['Medodica', 'monospace'],
+        pixel: ['Medodica', 'monospace'],
+        display: ['ByteBounce', 'monospace'],
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

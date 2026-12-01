@@ -23,15 +23,15 @@ export const Footer: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-bold text-[#fbf1d4] text-lg tracking-tight font-display">Wongai (Zee) Rankin</h3>
-                <p className="text-sm text-[#ff9a3c]">AI Engineer | Machine Learning & Agentic Systems</p>
+                <p className="text-xs sm:text-sm font-pixel font-bold uppercase tracking-wide text-[#ff9a3c]">AI Engineer | Machine Learning & Agentic Systems</p>
               </div>
             </div>
 
-            <p className="text-sm text-[#b8b0d4] leading-relaxed max-w-md">
+            <p className="text-xs sm:text-sm text-[#b8b0d4] leading-relaxed max-w-md font-mono">
               Specialising in industrial computer vision, local parameter-efficient LLM fine-tuning, and autonomous multi-tool agentic architectures (MCP & AP2).
             </p>
 
-            <div className="flex items-center gap-4 text-xs text-[#b8b0d4]">
+            <div className="flex items-center gap-4 text-xs font-mono text-[#b8b0d4]">
               <span className="flex items-center gap-1.5 text-[#d8ff7a]">
                 <span className="w-2 h-2 rounded-full bg-[#d8ff7a] animate-pulse" />
                 Available for Industry Roles & Research
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
           {/* Col 2: Navigation */}
           <div className="space-y-3">
             <h4 className="text-sm uppercase tracking-wider text-[#fbf1d4] font-bold font-display">Navigation</h4>
-            <ul className="space-y-2 text-sm text-[#b8b0d4]">
+            <ul className="space-y-2 text-xs sm:text-sm font-mono text-[#b8b0d4]">
               <li><a href="#projects" className="hover:text-[#ff9a3c] transition-colors">Selected Work</a></li>
               <li><a href="#capabilities" className="hover:text-[#ff9a3c] transition-colors">Technical Capabilities</a></li>
               <li><a href="#about" className="hover:text-[#ff9a3c] transition-colors">About & Engineering Bio</a></li>
@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
           {/* Col 3: Direct Connect & Links */}
           <div className="space-y-3">
             <h4 className="text-sm uppercase tracking-wider text-[#fbf1d4] font-bold font-display">Connect</h4>
-            <ul className="space-y-2 text-sm text-[#b8b0d4]">
+            <ul className="space-y-2 text-xs sm:text-sm font-mono text-[#b8b0d4]">
               <li>
                 <a
                   href="mailto:Wongairank@gmail.com"

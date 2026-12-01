@@ -55,10 +55,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         {/* Top Header Bar */}
         <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-[#272343] border-b-2 border-[#4a4378] backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="text-sm px-3 py-1 bg-[#ff9a3c]/20 text-[#ff9a3c] border border-[#ff9a3c]/50 font-bold pixel-corners-sm">
+            <span className="text-xs sm:text-sm font-pixel px-3 py-1 bg-[#ff9a3c]/20 text-[#ff9a3c] border border-[#ff9a3c]/50 font-bold uppercase tracking-wider pixel-corners-sm">
               CASE STUDY {project.number}
             </span>
-            <span className="text-sm text-[#b8b0d4] hidden sm:inline">
+            <span className="text-xs sm:text-sm font-mono text-[#b8b0d4] hidden sm:inline">
               {project.category} • {project.timeline}
             </span>
           </div>
@@ -119,9 +119,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <div className="flex items-center gap-2 border-b-2 border-[#4a4378] pb-3 overflow-x-auto">
             <button
               onClick={() => setActiveTab('architecture')}
-              className={`px-4 py-2 text-sm font-bold transition-all flex items-center gap-2 cursor-pointer pixel-corners-sm ${
+              className={`px-4 py-2 text-xs sm:text-sm font-pixel font-bold tracking-wide uppercase transition-all flex items-center gap-2 cursor-pointer pixel-corners-sm ${
                 activeTab === 'architecture'
-                  ? 'bg-[#ff9a3c] text-[#0c0a2a] shadow-md font-bold'
+                  ? 'bg-[#ff9a3c] text-on-ember shadow-md'
                   : 'text-[#b8b0d4] hover:text-[#fbf1d4] hover:bg-[#272343]'
               }`}
             >
@@ -132,9 +132,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {project.agentWorkflow && (
               <button
                 onClick={() => setActiveTab('agent')}
-                className={`px-4 py-2 text-sm font-bold transition-all flex items-center gap-2 cursor-pointer pixel-corners-sm ${
+                className={`px-4 py-2 text-xs sm:text-sm font-pixel font-bold tracking-wide uppercase transition-all flex items-center gap-2 cursor-pointer pixel-corners-sm ${
                   activeTab === 'agent'
-                    ? 'bg-[#ff9a3c] text-[#0c0a2a] shadow-md font-bold'
+                    ? 'bg-[#ff9a3c] text-on-ember shadow-md'
                     : 'text-[#b8b0d4] hover:text-[#fbf1d4] hover:bg-[#272343]'
                 }`}
               >
@@ -145,9 +145,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             <button
               onClick={() => setActiveTab('implementation')}
-              className={`px-4 py-2 text-sm font-bold transition-all flex items-center gap-2 cursor-pointer pixel-corners-sm ${
+              className={`px-4 py-2 text-xs sm:text-sm font-pixel font-bold tracking-wide uppercase transition-all flex items-center gap-2 cursor-pointer pixel-corners-sm ${
                 activeTab === 'implementation'
-                  ? 'bg-[#ff9a3c] text-[#0c0a2a] shadow-md font-bold'
+                  ? 'bg-[#ff9a3c] text-on-ember shadow-md'
                   : 'text-[#b8b0d4] hover:text-[#fbf1d4] hover:bg-[#272343]'
               }`}
             >
@@ -157,9 +157,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             <button
               onClick={() => setActiveTab('gallery')}
-              className={`px-4 py-2 text-sm font-bold transition-all flex items-center gap-2 cursor-pointer pixel-corners-sm ${
+              className={`px-4 py-2 text-xs sm:text-sm font-pixel font-bold tracking-wide uppercase transition-all flex items-center gap-2 cursor-pointer pixel-corners-sm ${
                 activeTab === 'gallery'
-                  ? 'bg-[#ff9a3c] text-[#0c0a2a] shadow-md font-bold'
+                  ? 'bg-[#ff9a3c] text-on-ember shadow-md'
                   : 'text-[#b8b0d4] hover:text-[#fbf1d4] hover:bg-[#272343]'
               }`}
             >

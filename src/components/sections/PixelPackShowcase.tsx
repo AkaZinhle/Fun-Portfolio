@@ -775,17 +775,17 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-4 max-w-2xl p-5 sm:p-6 bg-[#272343]/88 border-2 border-[#4a4378] backdrop-blur-md pixel-corners shadow-xl">
           <div className="flex items-center gap-2.5">
-            <span className="text-sm px-3.5 py-1.5 bg-[#ff9a3c]/20 text-[#ff9a3c] border border-[#ff9a3c]/50 uppercase tracking-widest font-bold pixel-corners-sm">
+            <span className="font-pixel text-xs sm:text-sm px-3.5 py-1.5 bg-[#ff9a3c]/20 text-[#ff9a3c] border border-[#ff9a3c]/50 uppercase tracking-widest font-bold pixel-corners-sm">
               The Engineering Foundry
             </span>
             <div className="h-[2px] w-16 bg-[#ff9a3c]/40" />
           </div>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#fbf1d4] font-display">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#fbf1d4] font-display text-opaque-heading">
             Projects
           </h2>
 
-          <p className="text-lg sm:text-xl text-[#fbf1d4] leading-relaxed font-light">
+          <p className="text-sm sm:text-base text-[#b8b0d4] leading-relaxed font-mono text-glass-clarity">
             {mode === 'pack' && 'Open your AI Systems Booster Pack to discover 7 flagship engineering projects.'}
             {mode === 'stack' && 'Tap each card to reveal its holographic schematic and specifications.'}
             {mode === 'gallery' && 'Drag or use arrows to browse the card carousel. Click any card to inspect full project details.'}
@@ -1074,8 +1074,8 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                             <div className="w-10 h-10 border border-[#ffd24a]/80 bg-[#1a1240]/80 flex items-center justify-center pixel-corners-sm shadow-[0_0_12px_rgba(255,210,74,0.5)] mb-2">
                               <Sparkles className="w-5 h-5 text-[#ffd24a]" />
                             </div>
-                            <span className="text-[10px] font-mono font-bold tracking-widest text-[#ffd24a]">AI PACK</span>
-                            <span className="text-[9px] font-mono text-[#b8b0d4] mt-0.5">TAP TO REVEAL</span>
+                            <span className="text-xs font-pixel font-bold tracking-widest text-[#ffd24a] uppercase">AI PACK</span>
+                            <span className="text-[10px] font-pixel text-[#b8b0d4] mt-0.5 uppercase tracking-wider">TAP TO REVEAL</span>
                           </div>
                         </i>
                       </div>
@@ -1096,7 +1096,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                           </div>
 
                           {/* 2. Category Subtitle */}
-                          <div className="text-[11px] font-mono font-semibold text-[#ff9a3c] truncate shrink-0 -mt-1">
+                          <div className="text-[11px] font-pixel font-bold uppercase tracking-wider text-[#ff9a3c] truncate shrink-0 -mt-0.5">
                             {project.category}
                           </div>
 
@@ -1111,7 +1111,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                           </div>
 
                           {/* 4. Useful Information: Description Box (4 full lines) */}
-                          <div className="p-2.5 bg-[#0c0a2a]/80 border border-[#4a4378] text-xs font-light leading-relaxed text-[#d8cff5] pixel-corners-sm line-clamp-4 shrink-0 my-1">
+                          <div className="p-2.5 bg-[#0c0a2a]/80 border border-[#4a4378] text-xs font-mono font-light leading-relaxed text-[#d8cff5] pixel-corners-sm line-clamp-4 shrink-0 my-1">
                             {project.problemStatement || project.tagline}
                           </div>
 
@@ -1129,11 +1129,11 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
 
                           {/* 6. Footer: Year on left, RARITY in BOTTOM-RIGHT corner */}
                           <div className="flex items-center justify-between pt-1.5 border-t border-[#4a4378] text-[11px] font-mono mt-auto shrink-0">
-                            <span className="text-[#b8b0d4] text-[10px]">
+                            <span className="text-[#b8b0d4] text-[10px] font-mono">
                               {project.timeline.split('–')[0].trim() || '2026'}
                             </span>
                             <span
-                              className="px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#0a0719] pixel-corners-sm shadow-sm"
+                              className="px-2.5 py-0.5 text-[10px] font-pixel font-bold uppercase tracking-wider text-[#0a0719] pixel-corners-sm shadow-sm"
                               style={{ background: meta.color }}
                             >
                               {meta.label}

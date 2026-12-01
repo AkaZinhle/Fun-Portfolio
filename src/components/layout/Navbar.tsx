@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span className="font-bold text-lg tracking-tight text-[#fbf1d4] group-hover:text-[#ff9a3c] transition-colors duration-200 font-display">
               Wongai Rankin
             </span>
-            <span className="text-xs text-[#ff9a3c] -mt-1 tracking-wider uppercase font-semibold">
+            <span className="text-[11px] font-pixel text-[#ff9a3c] -mt-1 tracking-wider uppercase font-bold">
               AI Engineer
             </span>
           </div>
@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               key={link.name}
               href={link.href}
-              className="px-4 py-1.5 text-sm font-semibold text-[#fbf1d4] hover:text-[#ff9a3c] hover:bg-[#352f5a] transition-all duration-200 pixel-corners-sm"
+              className="px-3.5 py-1.5 text-xs font-pixel font-bold uppercase tracking-wider text-[#fbf1d4] hover:text-[#ff9a3c] hover:bg-[#352f5a] transition-all duration-200 pixel-corners-sm"
             >
               {link.name}
             </a>
@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span className="text-xs font-bold">FX {envEnabled ? 'ON' : 'OFF'}</span>
+            <span className="text-xs font-pixel font-bold uppercase">FX {envEnabled ? 'ON' : 'OFF'}</span>
           </button>
 
           {/* Ambient Music Toggle */}
@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="px-3 py-2 bg-[#272343] hover:bg-[#352f5a] text-[#b8b0d4] hover:text-[#fbf1d4] border border-[#4a4378] hover:border-[#ff9a3c]/60 text-xs flex items-center gap-1.5 transition-all duration-200 cursor-pointer pixel-corners-sm"
           >
             <EyeOff className="w-3.5 h-3.5 text-[#ff9a3c]" />
-            <span className="text-xs font-bold font-mono">HIDE UI</span>
+            <span className="text-xs font-pixel font-bold uppercase tracking-wider">HIDE UI</span>
           </button>
 
           {/* Social Links & CV (Desktop/Large Screens) */}
