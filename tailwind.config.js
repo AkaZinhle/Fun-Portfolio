@@ -76,7 +76,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        sans: ['IBM Plex Sans', 'Arial', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
         pixel: ['Medodica', 'monospace'],
         display: ['ByteBounce', 'monospace'],
