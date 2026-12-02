@@ -406,7 +406,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-[8px] sm:!tracking-[9.5px] text-[#905210] pointer-events-none"
+              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-normal text-[#905210] pointer-events-none"
             >
               Skills
             </span>
