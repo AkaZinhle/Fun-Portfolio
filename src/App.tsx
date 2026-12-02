@@ -21,7 +21,7 @@ export const App: React.FC = () => {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Initialize audio elements
+  // Initialize audio element
   useEffect(() => {
     const audio = new Audio(assetUrl('assets/audio/ambient.mp3'));
     audio.loop = true;

@@ -29,24 +29,15 @@ jobs:
           node-version: 22
           cache: npm
 
-<<<<<<< Updated upstream
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-=======
->>>>>>> Stashed changes
       - name: Install dependencies
         run: npm ci
 
       - name: Build website
         run: npm run build
 
-<<<<<<< Updated upstream
-=======
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
->>>>>>> Stashed changes
       - name: Upload build
         uses: actions/upload-pages-artifact@v3
         with:
