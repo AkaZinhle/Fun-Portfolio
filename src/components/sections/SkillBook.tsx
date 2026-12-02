@@ -406,7 +406,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[37%] left-1/2 z-10 w-[90%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[8px] sm:text-[9px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
+              className="absolute top-[37%] left-1/2 z-10 w-[92%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
             >
               Skills
             </span>
@@ -434,7 +434,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[37%] left-1/2 z-10 w-[90%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[7px] sm:text-[8px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
+              className="absolute top-[37%] left-1/2 z-10 w-[92%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[11px] sm:text-[12px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
             >
               Experience
             </span>
@@ -462,7 +462,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[37%] left-1/2 z-10 w-[90%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[7px] sm:text-[8px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
+              className="absolute top-[37%] left-1/2 z-10 w-[92%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[12px] sm:text-[13px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
             >
               Education
             </span>
@@ -473,7 +473,7 @@ export const SkillBook: React.FC = () => {
 
         </div>
 
-        <div className="sm:hidden relative mt-20 min-h-[560px] border-[8px] border-[#C89448] bg-[#F3D08B] p-3 shadow-2xl pixel-corners">
+        <div className="sm:hidden relative z-20 mt-16 min-h-[560px] border-[8px] border-[#C89448] bg-[#F3D08B] p-3 shadow-2xl pixel-corners">
           <div className="flex justify-center gap-2 border-b-2 border-[#C89448] pb-3">
             {mobilePageLabels.map((label, idx) => (
               <button
