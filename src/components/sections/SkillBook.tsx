@@ -385,7 +385,7 @@ export const SkillBook: React.FC = () => {
       <div className="relative isolate max-w-5xl mx-auto pt-6">
         
         {/* SLIDING BOOKMARK TABS (Lowered slightly with half slide-up height delta) */}
-        <div className="absolute -top-4 sm:-top-6 left-0 sm:left-16 flex items-end gap-px sm:gap-6 z-10 pointer-events-auto">
+        <div className="absolute -top-8 sm:-top-10 left-0 sm:left-16 flex items-end gap-px sm:gap-6 z-10 pointer-events-auto">
           
           {/* TAB 1: SKILLS */}
           <button
@@ -406,7 +406,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-normal text-[#905210] pointer-events-none"
+              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-[1.5px] sm:!tracking-[1.8px] text-[#905210] pointer-events-none"
             >
               Skills
             </span>
@@ -462,7 +462,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-[2px] sm:!tracking-[2.7px] text-[#905210] pointer-events-none"
+              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-[1.5px] sm:!tracking-[1.8px] text-[#905210] pointer-events-none"
             >
               Education
             </span>
