@@ -299,11 +299,6 @@ export const SkillBook: React.FC = () => {
           '......########.', '.......######..'
         ];
         scroll.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') px(9 + c, 5 + r, INK); }));
-        const label = [
-          '.###..#.......#..#........', '#.....#..#...##.##...###..',
-          '.###..#.#.....#..#..#.....', '....#.###..#..#..#...###..', '####..#..#.#..#..#..####..'
-        ];
-        label.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') px(4 + c, 24 + r, INK); }));
       }
     }
 
@@ -328,18 +323,6 @@ export const SkillBook: React.FC = () => {
           '......####......', '################', '################', '################', '################'
         ];
         briefcase.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') px(9 + c, 5 + r, INK); }));
-        const word = [
-          ['###', '#..', '##.', '#..', '###'], ['#.#', '.#.', '#.#', '.#.', '#.#'],
-          ['##.', '#.#', '##.', '#..', '#..'], ['##.', '###', '#..', '###', '###'],
-          ['##.', '#.#', '#..', '#..', '#..'], ['#', '.', '#', '#', '#'],
-          ['##.', '###', '#..', '###', '###'], ['##.', '#.#', '#.#', '#.#', '#.#'],
-          ['##.', '#..', '#..', '#..', '##.'], ['##.', '###', '#..', '###', '###']
-        ];
-        let cx = 2;
-        word.forEach((glyph, gi) => {
-          glyph.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') px(cx + c, 24 + r, INK); }));
-          cx += glyph[0].length + (gi === 4 || gi === 5 ? 0 : 1);
-        });
       }
     }
 
@@ -367,17 +350,6 @@ export const SkillBook: React.FC = () => {
         ];
         mortarboard.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') px(6 + c, 5 + r, INK); }));
         rect(8, 17, 2, 2, INK);
-        const word = [
-          ['###', '#..', '##.', '#..', '###'], ['..#', '..#', '###', '#.#', '###'],
-          ['#.#', '#.#', '#.#', '#.#', '###'], ['###', '#..', '#..', '#..', '###'],
-          ['.##', '..#', '###', '#.#', '###'], ['.#.', '###', '.#.', '.#.', '.##'],
-          ['#', '.', '#', '#', '#'], ['###', '#.#', '#.#', '#.#', '###'], ['##.', '#.#', '#.#', '#.#', '#.#']
-        ];
-        let cx = 2;
-        word.forEach((glyph, gi) => {
-          glyph.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') px(cx + c, 24 + r, INK); }));
-          cx += glyph[0].length + (gi === 4 || gi === 5 ? 0 : 1);
-        });
       }
     }
   }, []);
@@ -411,6 +383,8 @@ export const SkillBook: React.FC = () => {
           {/* TAB 1: SKILLS */}
           <button
             onClick={() => setActiveTab('skills')}
+            aria-label="Skills"
+            aria-pressed={activeTab === 'skills'}
             className={`
               relative h-[75px] sm:h-[85px] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'skills' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
@@ -424,6 +398,12 @@ export const SkillBook: React.FC = () => {
               className="w-14 sm:w-16 h-auto image-pixelated block"
               style={{ imageRendering: 'pixelated' }}
             />
+            <span
+              className="absolute top-[42%] left-1/2 z-10 whitespace-nowrap font-pixel text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#fff1d4] drop-shadow-[1px_1px_0_#713d10] pointer-events-none"
+              style={{ transform: 'translate(-50%, -50%) rotate(90deg)' }}
+            >
+              Skills
+            </span>
             {activeTab === 'skills' && (
               <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#ff9a3c] shadow-[0_0_8px_#ff9a3c]" />
             )}
@@ -432,6 +412,8 @@ export const SkillBook: React.FC = () => {
           {/* TAB 2: EXPERIENCE */}
           <button
             onClick={() => setActiveTab('experience')}
+            aria-label="Experience"
+            aria-pressed={activeTab === 'experience'}
             className={`
               relative h-[75px] sm:h-[85px] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'experience' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
@@ -445,6 +427,12 @@ export const SkillBook: React.FC = () => {
               className="w-14 sm:w-16 h-auto image-pixelated block"
               style={{ imageRendering: 'pixelated' }}
             />
+            <span
+              className="absolute top-[42%] left-1/2 z-10 whitespace-nowrap font-pixel text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#fff1d4] drop-shadow-[1px_1px_0_#713d10] pointer-events-none"
+              style={{ transform: 'translate(-50%, -50%) rotate(90deg)' }}
+            >
+              Experience
+            </span>
             {activeTab === 'experience' && (
               <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#ff9a3c] shadow-[0_0_8px_#ff9a3c]" />
             )}
@@ -453,6 +441,8 @@ export const SkillBook: React.FC = () => {
           {/* TAB 3: EDUCATION */}
           <button
             onClick={() => setActiveTab('education')}
+            aria-label="Education"
+            aria-pressed={activeTab === 'education'}
             className={`
               relative h-[75px] sm:h-[85px] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'education' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
@@ -466,6 +456,12 @@ export const SkillBook: React.FC = () => {
               className="w-14 sm:w-16 h-auto image-pixelated block"
               style={{ imageRendering: 'pixelated' }}
             />
+            <span
+              className="absolute top-[42%] left-1/2 z-10 whitespace-nowrap font-pixel text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#fff1d4] drop-shadow-[1px_1px_0_#713d10] pointer-events-none"
+              style={{ transform: 'translate(-50%, -50%) rotate(90deg)' }}
+            >
+              Education
+            </span>
             {activeTab === 'education' && (
               <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#ff9a3c] shadow-[0_0_8px_#ff9a3c]" />
             )}
@@ -507,10 +503,15 @@ export const SkillBook: React.FC = () => {
                       const r = Math.floor(idx / 5);
                       const c = idx % 5;
                       return (
-                        <div
+                        <button
+                          type="button"
                           key={idx}
                           onMouseEnter={() => setHoveredSlot(slot)}
                           onMouseLeave={() => setHoveredSlot(null)}
+                          onFocus={() => setHoveredSlot(slot)}
+                          onBlur={() => setHoveredSlot(null)}
+                          aria-label={`${slot.name}: ${slot.desc} (${slot.level})`}
+                          aria-describedby={`skill-tooltip-${idx}`}
                           style={{
                             position: 'absolute',
                             left: `${(c * 13 / 62) * 100}%`,
@@ -518,20 +519,31 @@ export const SkillBook: React.FC = () => {
                             width: `${(10 / 62) * 100}%`,
                             height: `${(10 / 75) * 100}%`,
                           }}
-                          className="group rounded-none bg-[#272343]/60 hover:bg-[#ff9a3c]/30 border border-[#4a4378]/60 hover:border-[#ff9a3c] transition-all flex items-center justify-center cursor-pointer p-0.5 sm:p-1 shadow-sm"
+                          className="group relative overflow-visible rounded-none bg-[#272343]/55 border border-[#4a4378]/60 transition-colors flex items-center justify-center cursor-pointer p-0.5 sm:p-1 shadow-sm hover:z-40 focus-visible:z-40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#8fc3e8]"
                         >
                           {slot.icon ? (
                             <img
                               src={slot.icon}
                               alt={slot.name}
-                              className="w-4 h-4 sm:w-6 sm:h-6 object-contain group-hover:scale-110 transition-transform"
+                              className="w-[82%] h-[82%] max-w-9 max-h-9 object-contain group-hover:scale-105 group-focus-visible:scale-105 transition-transform"
                             />
                           ) : (
-                            <span className="text-xs sm:text-sm font-bold text-[#fbf1d4] group-hover:text-[#ff9a3c] transition-colors font-display select-none">
+                            <span className="text-[10px] sm:text-xs font-bold text-[#fbf1d4] group-hover:text-[#ff9a3c] transition-colors font-display select-none">
                               {slot.placeholder}
                             </span>
                           )}
-                        </div>
+                          <span className="absolute left-0 top-0 w-2 h-2 border-l-2 border-t-2 border-[#ff9a3c] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
+                          <span className="absolute right-0 top-0 w-2 h-2 border-r-2 border-t-2 border-[#ff9a3c] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
+                          <span className="absolute left-0 bottom-0 w-2 h-2 border-l-2 border-b-2 border-[#ff9a3c] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
+                          <span className="absolute right-0 bottom-0 w-2 h-2 border-r-2 border-b-2 border-[#ff9a3c] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
+                          <span
+                            id={`skill-tooltip-${idx}`}
+                            role="tooltip"
+                            className="absolute bottom-full left-1/2 z-50 mb-1 -translate-x-1/2 whitespace-nowrap border-2 border-[#5b2a7b] bg-[#160c34] px-2 py-1 font-pixel text-[10px] sm:text-xs leading-none tracking-wide text-[#21ecff] shadow-[0_2px_8px_rgba(22,12,52,0.8)] pixel-corners-sm opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none"
+                          >
+                            {slot.name}
+                          </span>
+                        </button>
                       );
                     })}
                   </div>

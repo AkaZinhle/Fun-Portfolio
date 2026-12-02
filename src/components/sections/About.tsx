@@ -21,22 +21,22 @@ export const About: React.FC = () => {
   const principles = [
     {
       title: 'Systems Over Isolated Models',
-      desc: 'Machine learning algorithms only deliver value when connected to robust data stores, schema-aware protocols, and resilient reactive clients.',
+      desc: 'Connect models to reliable data, protocols, and responsive interfaces.',
       icon: <Cpu className="w-5 h-5 text-[#ff9a3c]" />
     },
     {
       title: '7 Years of Grounded Code',
-      desc: 'Deep fluency across Python, TypeScript, C++, and Java cultivated through years of algorithmic exploration, live debugging, and systems engineering.',
+      desc: 'Seven years building across Python, TypeScript, C++, and Java.',
       icon: <Code2 className="w-5 h-5 text-[#8fc3e8]" />
     },
     {
       title: 'Autonomous Multi-Tool Protocols',
-      desc: 'Advancing beyond rigid chains into self-governing ReAct loops, Model Context Protocol (MCP) tool integration, and verifiable AP2 agent transactions.',
+      desc: 'Build autonomous ReAct agents with MCP tools and verifiable AP2 payments.',
       icon: <Zap className="w-5 h-5 text-[#d8ff7a]" />
     },
     {
       title: 'Hardware-Level Symbiosis',
-      desc: 'Hands-on hardware architecture experience building 5 custom AI training workstations, tuning CUDA kernels, and managing thermal envelopes.',
+      desc: 'Built five AI workstations; tune CUDA performance and thermals.',
       icon: <Terminal className="w-5 h-5 text-[#ff6f6f]" />
     }
   ];

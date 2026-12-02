@@ -12,13 +12,23 @@ interface PixelPackShowcaseProps {
 // Rarity metadata for the 7 projects
 const PROJECT_RARITIES: { r: number; label: string; color: string }[] = [
   { r: 3, label: 'ULTRA RARE', color: '#ff7ad9' }, // VoltStock
-  { r: 2, label: 'RARE', color: '#ffd24a' },       // PCB Defect
-  { r: 2, label: 'RARE', color: '#ffd24a' },       // UnderWrite.AI
+  { r: 3, label: 'ULTRA RARE', color: '#ff7ad9' }, // PCB Defect
+  { r: 3, label: 'ULTRA RARE', color: '#ff7ad9' }, // UnderWrite.AI
   { r: 1, label: 'UNCOMMON', color: '#4cc9f0' },   // CV Traffic Sign
   { r: 1, label: 'UNCOMMON', color: '#4cc9f0' },   // YOLOv3
-  { r: 3, label: 'ULTRA RARE', color: '#ff7ad9' }, // Mistral-7B
+  { r: 2, label: 'RARE', color: '#ffd24a' },       // Mistral-7B
   { r: 0, label: 'COMMON', color: '#8d99ae' },     // Salary Prediction
 ];
+
+const PROJECT_CARD_DESCRIPTIONS: Record<string, string> = {
+  voltstock: 'Autonomous inventory insights and agentic procurement.',
+  'pcb-detector': 'Detect PCB defects and generate AI explanations.',
+  'underwrite-ai': 'Automated underwriting with verified multi-source research.',
+  'traffic-sign-detector': 'Recognize traffic signs with a trained CNN.',
+  'yolov3-edge-vision': 'Real-time object detection for edge video.',
+  'mistral-telemetry-extractor': 'Fine-tuned Mistral extracts structured telemetry.',
+  'salary-prediction-pipeline': 'Compare regression models for salary prediction.',
+};
 
 interface Particle {
   x: number;
@@ -779,7 +789,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
       id="projects"
       data-rm-ignore
       ref={containerRef}
-      className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 overflow-hidden select-none"
+      className="relative py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 overflow-hidden select-none"
     >
       {/* SECTION HEADER & CONTROL BAR */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -882,7 +892,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
         onPointerMove={mode === 'gallery' ? handlePointerMoveGallery : undefined}
         onPointerUp={mode === 'gallery' ? handlePointerUpGallery : undefined}
         onPointerCancel={mode === 'gallery' ? handlePointerUpGallery : undefined}
-        className={`relative w-full h-[680px] flex items-center justify-center overflow-visible touch-pan-y ${
+        className={`relative w-full h-[min(480px,62vh)] min-h-[448px] flex items-center justify-center overflow-visible touch-pan-y ${
           isShaking ? 'pk-shake' : ''
         } ${mode === 'gallery' ? 'cursor-grab active:cursor-grabbing' : ''}`}
         style={{ perspective: '1100px' }}
@@ -1135,7 +1145,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
 
                           {/* 4. Useful Information: Description Box (4 full lines) */}
                           <div className="p-2.5 bg-[#0c0a2a]/80 border border-[#4a4378] text-xs sm:text-sm font-mono font-light leading-relaxed text-[#d8cff5] pixel-corners-sm line-clamp-4 shrink-0 my-1">
-                            {project.problemStatement || project.tagline}
+                            {PROJECT_CARD_DESCRIPTIONS[project.id]}
                           </div>
 
                           {/* 5. Decoupled Tech Stack Badges */}
@@ -1143,7 +1153,7 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                             {project.technologies.slice(0, 4).map(tech => (
                               <span
                                 key={tech}
-                                className="px-2.5 py-0.5 bg-[#272343] text-[#fbf1d4] border border-[#4a4378] text-xs font-mono pixel-corners-sm truncate max-w-[145px]"
+                                className="px-2 py-0.5 bg-[#272343] text-[#fbf1d4] border border-[#4a4378] text-[10px] sm:text-[11px] font-mono pixel-corners-sm truncate max-w-[145px]"
                               >
                                 {tech}
                               </span>
@@ -1202,11 +1212,11 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
               ))}
             </div>
 
-            <div className="flex items-center gap-3 text-sm text-[#fbf1d4]">
+            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-[#fbf1d4]">
               <span className="font-bold text-[#ff9a3c] font-display">0{Math.round(galleryPos) + 1}</span>
               <span className="text-[#fbf1d4] font-semibold">{activeProject.title}</span>
               <span className="text-[#b8b0d4]">• {activeProject.category}</span>
-              <span className="text-xs text-[#ffd24a] font-mono hidden sm:inline">(Click card to open case study)</span>
+              <span className="text-[10px] sm:text-xs text-[#ffd24a] font-mono">(Click card to open case study)</span>
             </div>
           </>
         ) : (
