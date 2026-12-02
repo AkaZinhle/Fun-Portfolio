@@ -93,9 +93,8 @@
           drop-shadow(0 4px 10px rgba(12, 10, 42, 0.85));
 }
 
-.text-ink-outline {
+.text-ink-shadow {
   color: #fff;
-  -webkit-text-stroke: 1px #000;
   text-shadow: 2px 2px 0 #000;
 }
 

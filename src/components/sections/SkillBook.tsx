@@ -385,7 +385,7 @@ export const SkillBook: React.FC = () => {
       <div className="relative isolate max-w-5xl mx-auto pt-6">
         
         {/* SLIDING BOOKMARK TABS (Lowered slightly with half slide-up height delta) */}
-        <div className="absolute -top-4 sm:-top-6 left-8 sm:left-16 flex items-end gap-3 sm:gap-6 z-10 pointer-events-auto">
+        <div className="absolute -top-4 sm:-top-6 left-0 sm:left-16 flex items-end gap-px sm:gap-6 z-10 pointer-events-auto">
           
           {/* TAB 1: SKILLS */}
           <button
@@ -393,7 +393,7 @@ export const SkillBook: React.FC = () => {
             aria-label="Skills"
             aria-pressed={activeTab === 'skills'}
             className={`
-              relative h-28 sm:h-32 overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
+              relative h-[11rem] sm:h-[13rem] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'skills' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
             `}
             title="Skills Inventory Tab"
@@ -402,11 +402,11 @@ export const SkillBook: React.FC = () => {
               ref={skillsTabCanvasRef}
               width={34}
               height={68}
-              className="w-14 sm:w-16 h-auto image-pixelated block"
+              className="w-[5.5rem] sm:w-[6.5rem] h-auto image-pixelated block"
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[37%] left-1/2 z-10 w-[92%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
+              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-[8px] sm:!tracking-[9.5px] text-[#905210] pointer-events-none"
             >
               Skills
             </span>
@@ -421,7 +421,7 @@ export const SkillBook: React.FC = () => {
             aria-label="Experience"
             aria-pressed={activeTab === 'experience'}
             className={`
-              relative h-28 sm:h-32 overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
+              relative h-[11rem] sm:h-[13rem] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'experience' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
             `}
             title="Work Experience Tab"
@@ -430,11 +430,11 @@ export const SkillBook: React.FC = () => {
               ref={expTabCanvasRef}
               width={34}
               height={68}
-              className="w-14 sm:w-16 h-auto image-pixelated block"
+              className="w-[5.5rem] sm:w-[6.5rem] h-auto image-pixelated block"
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[37%] left-1/2 z-10 w-[92%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[11px] sm:text-[12px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
+              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-[1.5px] sm:!tracking-[1.8px] text-[#905210] pointer-events-none"
             >
               Experience
             </span>
@@ -449,7 +449,7 @@ export const SkillBook: React.FC = () => {
             aria-label="Education"
             aria-pressed={activeTab === 'education'}
             className={`
-              relative h-28 sm:h-32 overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
+              relative h-[11rem] sm:h-[13rem] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'education' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
             `}
             title="Education & Certifications Tab"
@@ -458,11 +458,11 @@ export const SkillBook: React.FC = () => {
               ref={eduTabCanvasRef}
               width={34}
               height={68}
-              className="w-14 sm:w-16 h-auto image-pixelated block"
+              className="w-[5.5rem] sm:w-[6.5rem] h-auto image-pixelated block"
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[37%] left-1/2 z-10 w-[92%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[12px] sm:text-[13px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
+              className="absolute top-[26%] left-1/2 z-10 w-[96%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[18px] sm:text-[20px] font-bold uppercase !tracking-[2px] sm:!tracking-[2.7px] text-[#905210] pointer-events-none"
             >
               Education
             </span>
@@ -565,7 +565,7 @@ export const SkillBook: React.FC = () => {
                 <span className="rounded bg-[#C89448] px-2 py-1 text-xs font-bold uppercase tracking-wider text-[#FAF2DE]">
                   {mobilePage === 0 ? 'Industry Placement' : 'Teaching & Instruction'}
                 </span>
-                <h3 className="text-2xl font-bold font-display text-ink-outline">
+                <h3 className="text-2xl font-bold font-display text-ink-shadow">
                   {mobilePage === 0 ? 'Asrix BHD' : 'GotGame / WeCode (Nokia)'}
                 </h3>
                 <div className="my-1 h-[2px] bg-[#C89448]" />
@@ -598,7 +598,7 @@ export const SkillBook: React.FC = () => {
             <div className="space-y-4 pt-4 text-sm text-[#3b3628]">
               <div>
                 <span className="bg-[#C89448] px-2 py-1 text-xs font-bold uppercase tracking-wider text-[#FAF2DE]">Dual Award Degree</span>
-                <h3 className="text-2xl font-bold font-display text-ink-outline">Taylor's & UWE Bristol</h3>
+                <h3 className="text-2xl font-bold font-display text-ink-shadow">Taylor's & UWE Bristol</h3>
                 <div className="my-1 h-[2px] bg-[#C89448]" />
                 <p className="text-xs font-bold text-[#756f45]">BSc (Hons) Computer Science — AI Specialisation (Sept 2023 – June 2026)</p>
               </div>
@@ -620,7 +620,7 @@ export const SkillBook: React.FC = () => {
 
           {activeTab === 'education' && mobilePage === 1 && (
             <div className="space-y-2 pt-4 text-xs font-semibold text-[#3b3628]">
-              <h3 className="border-b-2 border-[#C89448] pb-2 text-xl font-bold font-display text-ink-outline">Certified Credentials & Diplomas</h3>
+              <h3 className="border-b-2 border-[#C89448] pb-2 text-xl font-bold font-display text-ink-shadow">Certified Credentials & Diplomas</h3>
               {[
                 ['CS50 Introduction to AI with Python', 'Harvard University / edX (2024)'],
                 ['AWS Certified Cloud Practitioner', 'Amazon Web Services (2024)'],
@@ -797,7 +797,7 @@ export const SkillBook: React.FC = () => {
                     <span className="text-xs px-2.5 py-0.5 rounded bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider">
                       Industry Placement
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-outline">
+                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-shadow">
                       Asrix BHD
                     </h3>
                     <div className="h-[2px] bg-[#C89448]" />
@@ -825,7 +825,7 @@ export const SkillBook: React.FC = () => {
                     <span className="text-xs px-2.5 py-0.5 bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider pixel-corners-sm">
                       Teaching & Instruction
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-outline">
+                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-shadow">
                       GotGame / WeCode (Nokia)
                     </h3>
                     <div className="h-[2px] bg-[#C89448]" />
@@ -861,7 +861,7 @@ export const SkillBook: React.FC = () => {
                     <span className="text-xs px-2.5 py-0.5 bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider pixel-corners-sm">
                       Dual Award Degree
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-outline">
+                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-shadow">
                       Taylor's & UWE Bristol
                     </h3>
                     <div className="h-[2px] bg-[#C89448]" />
@@ -889,7 +889,7 @@ export const SkillBook: React.FC = () => {
                 {/* Right Page: Certifications */}
                 <div className="w-full lg:w-[46%] h-full flex flex-col justify-start pt-1 pr-1 space-y-1.5">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold font-display text-ink-outline">
+                    <h3 className="text-xl sm:text-2xl font-bold font-display text-ink-shadow">
                       Certified Credentials & Diplomas
                     </h3>
                     <div className="mt-1 h-[2px] bg-[#C89448]" />
