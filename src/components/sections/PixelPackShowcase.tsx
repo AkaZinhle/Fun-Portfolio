@@ -30,6 +30,11 @@ const PROJECT_CARD_DESCRIPTIONS: Record<string, string> = {
   'salary-prediction-pipeline': 'Compare regression models for salary prediction.',
 };
 
+const getCardTechnologyLabel = (technology: string) => {
+  const acronym = technology.match(/\(([A-Z][A-Z0-9]{1,})\)/)?.[1];
+  return acronym || technology.replace(/\s*\([^)]*\)$/, '');
+};
+
 interface Particle {
   x: number;
   y: number;
@@ -1149,13 +1154,13 @@ export const PixelPackShowcase: React.FC<PixelPackShowcaseProps> = ({ onSelectPr
                           </div>
 
                           {/* 5. Decoupled Tech Stack Badges */}
-                          <div className="flex flex-wrap gap-1 max-h-[32px] overflow-hidden shrink-0 my-1">
+                          <div className="flex flex-wrap content-start gap-x-1 gap-y-1 max-h-[56px] overflow-hidden shrink-0 my-1">
                             {project.technologies.slice(0, 4).map(tech => (
                               <span
                                 key={tech}
-                                className="px-2 py-0.5 bg-[#272343] text-[#fbf1d4] border border-[#4a4378] text-[10px] sm:text-[11px] font-mono pixel-corners-sm truncate max-w-[145px]"
+                                className="px-2 py-0.5 bg-[#272343] text-[#fbf1d4] border border-[#4a4378] text-[10px] sm:text-[11px] font-mono pixel-corners-sm truncate max-w-[135px]"
                               >
-                                {tech}
+                                {getCardTechnologyLabel(tech)}
                               </span>
                             ))}
                           </div>

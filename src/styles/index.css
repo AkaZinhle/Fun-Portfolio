@@ -93,6 +93,12 @@
           drop-shadow(0 4px 10px rgba(12, 10, 42, 0.85));
 }
 
+.text-ink-outline {
+  color: #fff;
+  -webkit-text-stroke: 1px #000;
+  text-shadow: 2px 2px 0 #000;
+}
+
 /* Pixel-Perfect Glass Card with Cyber-Border */
 .editorial-card {
   background: rgba(39, 35, 67, 0.92);

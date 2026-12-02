@@ -148,6 +148,7 @@ export const RetroWindowsCard: React.FC<RetroWindowsCardProps> = ({ title, items
 
 export const SkillBook: React.FC = () => {
   const [activeTab, setActiveTab] = useState<BookTab>('skills');
+  const [mobilePage, setMobilePage] = useState(0);
   const [hoveredSlot, setHoveredSlot] = useState<{ name: string; level: string; desc: string } | null>(null);
 
   const bookCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -194,6 +195,10 @@ export const SkillBook: React.FC = () => {
     { name: 'React 19', placeholder: 'R19', level: 'Expert', desc: 'Modern reactive state, optimistic updates, canvas UI' },
     { name: 'Git & GitHub', placeholder: 'GIT', level: 'Expert', desc: 'CI/CD workflows, open source, telemetry hooks' },
   ];
+
+  useEffect(() => {
+    setMobilePage(0);
+  }, [activeTab]);
 
   // 1. Draw Open Book Pixel Art Canvas (160x100) exactly per user spec
   useEffect(() => {
@@ -268,10 +273,6 @@ export const SkillBook: React.FC = () => {
           px(x + 9, y + 9, '#F3D08B');
         }
       }
-    } else {
-      // Clean parchment divider lines for Experience & Education
-      rect(10, 26, 60, 1, '#C89448');
-      rect(89, 26, 60, 1, '#C89448');
     }
   }, [activeTab]);
 
@@ -354,6 +355,12 @@ export const SkillBook: React.FC = () => {
     }
   }, []);
 
+  const mobilePageLabels = activeTab === 'skills'
+    ? ['Inventory', 'Systems']
+    : activeTab === 'experience'
+      ? ['Asrix BHD', 'Teaching']
+      : ['Degree', 'Credentials'];
+
   return (
     <section id="capabilities" className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
       {/* Section Header */}
@@ -386,7 +393,7 @@ export const SkillBook: React.FC = () => {
             aria-label="Skills"
             aria-pressed={activeTab === 'skills'}
             className={`
-              relative h-[75px] sm:h-[85px] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
+              relative h-28 sm:h-32 overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'skills' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
             `}
             title="Skills Inventory Tab"
@@ -399,8 +406,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[42%] left-1/2 z-10 whitespace-nowrap font-pixel text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#fff1d4] drop-shadow-[1px_1px_0_#713d10] pointer-events-none"
-              style={{ transform: 'translate(-50%, -50%) rotate(90deg)' }}
+              className="absolute top-[37%] left-1/2 z-10 w-[90%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[8px] sm:text-[9px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
             >
               Skills
             </span>
@@ -415,7 +421,7 @@ export const SkillBook: React.FC = () => {
             aria-label="Experience"
             aria-pressed={activeTab === 'experience'}
             className={`
-              relative h-[75px] sm:h-[85px] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
+              relative h-28 sm:h-32 overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'experience' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
             `}
             title="Work Experience Tab"
@@ -428,8 +434,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[42%] left-1/2 z-10 whitespace-nowrap font-pixel text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#fff1d4] drop-shadow-[1px_1px_0_#713d10] pointer-events-none"
-              style={{ transform: 'translate(-50%, -50%) rotate(90deg)' }}
+              className="absolute top-[37%] left-1/2 z-10 w-[90%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[7px] sm:text-[8px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
             >
               Experience
             </span>
@@ -444,7 +449,7 @@ export const SkillBook: React.FC = () => {
             aria-label="Education"
             aria-pressed={activeTab === 'education'}
             className={`
-              relative h-[75px] sm:h-[85px] overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
+              relative h-28 sm:h-32 overflow-visible transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] cursor-pointer group focus:outline-none pointer-events-auto
               ${activeTab === 'education' ? 'translate-y-1 sm:translate-y-2 shadow-[0_0_20px_rgba(255,154,60,0.6)]' : 'translate-y-8 sm:translate-y-10 hover:translate-y-5 opacity-90 hover:opacity-100'}
             `}
             title="Education & Certifications Tab"
@@ -457,8 +462,7 @@ export const SkillBook: React.FC = () => {
               style={{ imageRendering: 'pixelated' }}
             />
             <span
-              className="absolute top-[42%] left-1/2 z-10 whitespace-nowrap font-pixel text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#fff1d4] drop-shadow-[1px_1px_0_#713d10] pointer-events-none"
-              style={{ transform: 'translate(-50%, -50%) rotate(90deg)' }}
+              className="absolute top-[37%] left-1/2 z-10 w-[90%] -translate-x-1/2 text-center whitespace-nowrap font-pixel text-[7px] sm:text-[8px] font-bold uppercase tracking-normal text-[#905210] pointer-events-none"
             >
               Education
             </span>
@@ -469,8 +473,174 @@ export const SkillBook: React.FC = () => {
 
         </div>
 
+        <div className="sm:hidden relative mt-20 min-h-[560px] border-[8px] border-[#C89448] bg-[#F3D08B] p-3 shadow-2xl pixel-corners">
+          <div className="flex justify-center gap-2 border-b-2 border-[#C89448] pb-3">
+            {mobilePageLabels.map((label, idx) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => setMobilePage(idx)}
+                aria-pressed={mobilePage === idx}
+                className={`px-3 py-1.5 border-2 font-pixel text-xs font-bold uppercase tracking-wide pixel-corners-sm ${
+                  mobilePage === idx
+                    ? 'border-[#905210] bg-[#905210] text-[#FAF2DE]'
+                    : 'border-[#C89448] bg-[#DFB368]/50 text-[#3b3628]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {activeTab === 'skills' && mobilePage === 0 && (
+            <div className="pt-4">
+              <div className="grid grid-cols-5 gap-2">
+                {inventorySlots.map((slot, idx) => (
+                  <button
+                    key={slot.name}
+                    type="button"
+                    onMouseEnter={() => setHoveredSlot(slot)}
+                    onMouseLeave={() => setHoveredSlot(null)}
+                    onFocus={() => setHoveredSlot(slot)}
+                    onBlur={() => setHoveredSlot(null)}
+                    aria-label={`${slot.name}: ${slot.desc} (${slot.level})`}
+                    aria-describedby={`mobile-skill-tooltip-${idx}`}
+                    className="group relative aspect-square min-w-0 border-2 border-[#C89448] bg-[#DFB368]/60 p-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#905210]"
+                  >
+                    {slot.icon ? (
+                      <img src={slot.icon} alt="" className="h-full w-full object-contain" />
+                    ) : (
+                      <span className="font-display text-xs font-bold text-[#3b3628]">{slot.placeholder}</span>
+                    )}
+                    <span className="absolute left-0 top-0 h-2 w-2 border-l-2 border-t-2 border-[#905210] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    <span className="absolute right-0 top-0 h-2 w-2 border-r-2 border-t-2 border-[#905210] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    <span className="absolute bottom-0 left-0 h-2 w-2 border-b-2 border-l-2 border-[#905210] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    <span className="absolute bottom-0 right-0 h-2 w-2 border-b-2 border-r-2 border-[#905210] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    <span
+                      id={`mobile-skill-tooltip-${idx}`}
+                      role="tooltip"
+                      className="absolute bottom-full left-1/2 z-50 mb-1 -translate-x-1/2 whitespace-nowrap border-2 border-[#5b2a7b] bg-[#160c34] px-2 py-1 font-pixel text-[10px] leading-none tracking-wide text-[#21ecff] shadow-[0_2px_8px_rgba(22,12,52,0.8)] pixel-corners-sm opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none"
+                    >
+                      {slot.name}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className="mt-3 min-h-14 border-t border-[#C89448] pt-2 text-xs leading-relaxed text-[#3b3628]">
+                {hoveredSlot ? (
+                  <>
+                    <strong className="text-[#905210]">{hoveredSlot.name}</strong>
+                    {' — '}{hoveredSlot.desc} ({hoveredSlot.level})
+                  </>
+                ) : (
+                  <span className="text-[#756f45]">Select a skill to view its experience.</span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'skills' && mobilePage === 1 && (
+            <div className="grid grid-cols-2 gap-3 pt-4">
+              {[
+                { title: 'AI_VISION.EXE', items: ['YOLOv8 Sub-mm AOI', 'Ollama Vision (Llava)', 'Mistral 7B QLoRA', 'PyTorch & OpenCV', 'CNN GTSRB (43 Cls)'] },
+                { title: 'AGENT_PROTO.EXE', items: ['Model Context (MCP)', 'Google AP2 Mandates', 'ReAct Multi-Tool (5-Iter)', 'Decoupled Agentic RAG', 'Typed SSE Streaming'] },
+                { title: 'BACKEND.EXE', items: ['FastAPI & Flask APIs', 'Next.js 16 & React 19', 'TypeScript & ESNext', 'C++, Java, C# Core', 'Tailwind CSS & Canvas'] },
+                { title: 'DATA_INFRA.EXE', items: ['MongoDB Atlas Schema', 'Thread-Safe SQLite', 'AWS Cloud Pract.', '5 AI PC Builds', 'OpenPyXL & ReportLab'] },
+              ].map(system => (
+                <div key={system.title} className="min-w-0 border-2 border-[#46699C] bg-white/90 p-2 shadow-sm">
+                  <h3 className="truncate bg-[#162E6E] px-1.5 py-1 font-mono text-[9px] font-bold text-white">
+                    {system.title}
+                  </h3>
+                  <ul className="mt-1.5 list-disc space-y-1 break-words pl-3 text-[10px] leading-snug text-[#162E6E]">
+                    {system.items.map(item => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {activeTab === 'experience' && (
+            <div className="space-y-4 pt-4 text-sm leading-relaxed text-[#474329]">
+              <div>
+                <span className="rounded bg-[#C89448] px-2 py-1 text-xs font-bold uppercase tracking-wider text-[#FAF2DE]">
+                  {mobilePage === 0 ? 'Industry Placement' : 'Teaching & Instruction'}
+                </span>
+                <h3 className="text-2xl font-bold font-display text-ink-outline">
+                  {mobilePage === 0 ? 'Asrix BHD' : 'GotGame / WeCode (Nokia)'}
+                </h3>
+                <div className="my-1 h-[2px] bg-[#C89448]" />
+                <p className="text-xs font-bold text-[#756f45]">
+                  {mobilePage === 0 ? 'AI Engineering WBL • Sept 2025 – June 2026' : 'Assistant Coding Teacher • 2019'}
+                </p>
+              </div>
+              {mobilePage === 0 ? (
+                <ul className="list-disc space-y-2 pl-5">
+                  <li>Engineered sequential computer vision detection pipelines using YOLO architectures for real-time video feeds.</li>
+                  <li>Fine-tuned open-source local LLM (Mistral 7B) on custom HuggingFace datasets for structured telemetry extraction.</li>
+                  <li>Partnered with engineering teams to bridge model inference loops with high-availability production APIs.</li>
+                </ul>
+              ) : (
+                <ul className="list-disc space-y-2 pl-5">
+                  <li>Translated complex engineering logic, data structures, and algorithms into accessible workshop modules.</li>
+                  <li>Conducted live debugging and refactored student implementations across Java and Python.</li>
+                  <li>Mentored attendees in clean code architecture and test-driven development.</li>
+                </ul>
+              )}
+              <div className="flex flex-wrap gap-2 border-t border-[#C89448] pt-3">
+                {(mobilePage === 0 ? ['YOLOv8', 'Mistral 7B', 'Unsloth', 'OpenCV', 'FastAPI'] : ['Java', 'Python', 'Data Structures', 'OOP', 'Live Debugging']).map(tag => (
+                  <span key={tag} className="bg-[#DFB368]/50 px-2 py-1 text-xs font-bold text-[#3b3628] pixel-corners-sm">{tag}</span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'education' && mobilePage === 0 && (
+            <div className="space-y-4 pt-4 text-sm text-[#3b3628]">
+              <div>
+                <span className="bg-[#C89448] px-2 py-1 text-xs font-bold uppercase tracking-wider text-[#FAF2DE]">Dual Award Degree</span>
+                <h3 className="text-2xl font-bold font-display text-ink-outline">Taylor's & UWE Bristol</h3>
+                <div className="my-1 h-[2px] bg-[#C89448]" />
+                <p className="text-xs font-bold text-[#756f45]">BSc (Hons) Computer Science — AI Specialisation (Sept 2023 – June 2026)</p>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="border border-[#C89448] bg-[#DFB368]/40 p-3 pixel-corners-sm">
+                  <div className="text-xs text-[#756f45]">Standing</div>
+                  <div className="text-xl font-bold">CGPA 3.49</div>
+                </div>
+                <div className="border border-[#C89448] bg-[#DFB368]/40 p-3 pixel-corners-sm">
+                  <div className="text-xs text-[#756f45]">Honours</div>
+                  <div className="text-sm font-bold">Dean's List 2025</div>
+                </div>
+              </div>
+              <div className="border border-[#C89448] bg-[#DFB368]/40 p-3 text-xs pixel-corners-sm">
+                <strong>Leadership:</strong> Founding Treasurer, African Society (Oct 2024 – Ongoing)
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'education' && mobilePage === 1 && (
+            <div className="space-y-2 pt-4 text-xs font-semibold text-[#3b3628]">
+              <h3 className="border-b-2 border-[#C89448] pb-2 text-xl font-bold font-display text-ink-outline">Certified Credentials & Diplomas</h3>
+              {[
+                ['CS50 Introduction to AI with Python', 'Harvard University / edX (2024)'],
+                ['AWS Certified Cloud Practitioner', 'Amazon Web Services (2024)'],
+                ['Oracle Java Foundations Certified', 'Oracle Corporation (2023)'],
+                ['Salesforce Certified Trailblazer', 'Salesforce (2023)'],
+              ].map(([title, issuer]) => (
+                <div key={title} className="flex items-center justify-between gap-2 border border-[#C89448] bg-[#DFB368]/40 p-2 pixel-corners-sm">
+                  <div>
+                    <div className="font-bold">{title}</div>
+                    <div className="text-xs text-[#756f45]">{issuer}</div>
+                  </div>
+                  <Award className="h-4 w-4 shrink-0 text-[#756f45]" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* MAIN OPEN BOOK CANVAS CONTAINER */}
-        <div className="relative z-20 w-full overflow-visible shadow-2xl pointer-events-none">
+        <div className="relative z-20 hidden w-full overflow-visible shadow-2xl pointer-events-none sm:block">
           <canvas
             ref={bookCanvasRef}
             width={160}
@@ -623,13 +793,14 @@ export const SkillBook: React.FC = () => {
                 
                 {/* Left Page: Asrix BHD */}
                 <div className="w-full lg:w-[46%] h-full flex flex-col justify-start pt-1 pl-1 space-y-2">
-                  <div className="space-y-0.5 pb-1 border-b-2 border-[#C89448]">
+                  <div className="space-y-0.5">
                     <span className="text-xs px-2.5 py-0.5 rounded bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider">
                       Industry Placement
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#3b3628]">
+                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-outline">
                       Asrix BHD
                     </h3>
+                    <div className="h-[2px] bg-[#C89448]" />
                     <p className="text-xs sm:text-sm font-bold text-[#756f45]">AI Engineering WBL • Sept 2025 – June 2026</p>
                   </div>
 
@@ -650,13 +821,14 @@ export const SkillBook: React.FC = () => {
 
                 {/* Right Page: GotGame */}
                 <div className="w-full lg:w-[46%] h-full flex flex-col justify-start pt-1 pr-1 space-y-2">
-                  <div className="space-y-0.5 pb-1 border-b-2 border-[#C89448]">
+                  <div className="space-y-0.5">
                     <span className="text-xs px-2.5 py-0.5 bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider pixel-corners-sm">
                       Teaching & Instruction
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#3b3628]">
+                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-outline">
                       GotGame / WeCode (Nokia)
                     </h3>
+                    <div className="h-[2px] bg-[#C89448]" />
                     <p className="text-xs sm:text-sm font-bold text-[#756f45]">Assistant Coding Teacher • 2019</p>
                   </div>
 
@@ -685,13 +857,14 @@ export const SkillBook: React.FC = () => {
                 
                 {/* Left Page: Degree & Honors */}
                 <div className="w-full lg:w-[46%] h-full flex flex-col justify-start pt-1 pl-1 space-y-2">
-                  <div className="space-y-0.5 pb-1 border-b-2 border-[#C89448]">
+                  <div className="space-y-0.5">
                     <span className="text-xs px-2.5 py-0.5 bg-[#C89448] text-[#FAF2DE] font-bold uppercase tracking-wider pixel-corners-sm">
                       Dual Award Degree
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#3b3628]">
+                    <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink-outline">
                       Taylor's & UWE Bristol
                     </h3>
+                    <div className="h-[2px] bg-[#C89448]" />
                     <p className="text-xs sm:text-sm font-bold text-[#756f45]">
                       BSc (Hons) Computer Science — AI Specialisation (Sept 2023 – June 2026)
                     </p>
@@ -715,10 +888,11 @@ export const SkillBook: React.FC = () => {
 
                 {/* Right Page: Certifications */}
                 <div className="w-full lg:w-[46%] h-full flex flex-col justify-start pt-1 pr-1 space-y-1.5">
-                  <div className="pb-1 border-b-2 border-[#C89448]">
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#3b3628] font-display">
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-bold font-display text-ink-outline">
                       Certified Credentials & Diplomas
                     </h3>
+                    <div className="mt-1 h-[2px] bg-[#C89448]" />
                   </div>
 
                   <ul className="space-y-1 text-xs text-[#3b3628] font-semibold">

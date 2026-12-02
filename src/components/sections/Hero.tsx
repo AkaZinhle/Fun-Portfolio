@@ -42,7 +42,7 @@ export const Hero: React.FC = () => {
           <h1 className="text-[72px] sm:text-[90px] lg:text-[108px] font-bold tracking-tight text-[#fbf1d4] font-display text-canvas-floating leading-none">
             Wongai <span className="text-[#b8b0d4] font-normal">(Zee)</span> Rankin
           </h1>
-          <p className="text-xl sm:text-2xl lg:text-[25px] font-semibold font-pixel text-[#ff9a3c] max-w-2xl mx-auto leading-snug">
+          <p className="text-[40px] sm:text-[48px] lg:text-[50px] font-semibold font-pixel text-[#ff9a3c] text-canvas-floating max-w-4xl mx-auto leading-snug">
             Engineering autonomous intelligence from model weights to full-stack production.
           </p>
         </div>
