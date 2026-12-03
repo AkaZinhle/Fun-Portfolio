@@ -257,11 +257,11 @@ export const SkillBook: React.FC = () => {
     rect(78, 13, 4, 1, '#C89448');
     rect(79, 13, 2, 1, '#F7DC9B');
 
-    // 4. Centered 4x5 left inventory slots (x: 10..65, y: 16..86) for skills tab
+    // 4. Centered 4x5 left inventory slots (x: 13..68, y: 16..86) for skills tab
     if (activeTab === 'skills') {
       for (let r = 0; r < 5; r++) {
         for (let c = 0; c < 4; c++) {
-          const x = 10 + c * 15;
+          const x = 13 + c * 15;
           const y = 16 + r * 15;
           rect(x, y, 10, 10, '#C89448');
           rect(x + 1, y + 1, 8, 8, '#DFB268');
@@ -651,7 +651,7 @@ export const SkillBook: React.FC = () => {
                 <div
                   className="absolute pointer-events-auto"
                   style={{
-                    left: '6.25%',
+                    left: '8.125%',
                     top: '16%',
                     width: '38.75%',
                     height: '75%',
