@@ -165,6 +165,10 @@ export const SkillBook: React.FC = () => {
 
   // Only skills with supplied pixel icons appear in the inventory.
   const inventorySlots: InventorySlot[] = [
+    { name: 'Python', icon: assetUrl('assets/images/PythonLogo.png'), level: 'Expert (7 Yrs)', desc: 'FastAPI, PyTorch, OpenCV, Mistral fine-tuning' },
+    { name: 'JavaScript', icon: assetUrl('assets/images/JSLogo.png'), level: 'Expert (6 Yrs)', desc: 'ESNext, Canvas 2D/WebGL, reactive web applications' },
+    { name: 'HTML5', icon: assetUrl('assets/images/HTMLLogo.png'), level: 'Expert (7 Yrs)', desc: 'Semantic structure, Canvas, Audio, Web APIs' },
+    { name: 'CSS3', icon: assetUrl('assets/images/CSSLogo.png'), level: 'Expert (7 Yrs)', desc: 'Tailwind CSS, 3D Transforms, PBR Holo Shaders' },
     { name: 'TypeScript', icon: assetUrl('assets/images/skill-pixel-icons/typescript.png'), level: 'Expert (4 Yrs)', desc: 'Type-safe React 19, strict contracts & schemas' },
     { name: 'C++', icon: assetUrl('assets/images/skill-pixel-icons/cpp.png'), level: 'Advanced (3 Yrs)', desc: 'Systems programming, DSA, memory optimization' },
     { name: 'Java', icon: assetUrl('assets/images/skill-pixel-icons/java.png'), level: 'Advanced (4 Yrs)', desc: 'Oracle Certified, OOP architectures, GotGame instruction' },
@@ -257,12 +261,12 @@ export const SkillBook: React.FC = () => {
     rect(78, 13, 4, 1, '#C89448');
     rect(79, 13, 2, 1, '#F7DC9B');
 
-    // 4. Centered 4x5 left inventory slots (x: 13..68, y: 16..86) for skills tab
+    // 4. Centered 4x6 left inventory slots (x: 13..68, y: 16..86) for skills tab
     if (activeTab === 'skills') {
-      for (let r = 0; r < 5; r++) {
+      for (let r = 0; r < 6; r++) {
         for (let c = 0; c < 4; c++) {
           const x = 13 + c * 15;
-          const y = 16 + r * 15;
+          const y = 16 + r * 12;
           rect(x, y, 10, 10, '#C89448');
           rect(x + 1, y + 1, 8, 8, '#DFB268');
           px(x, y, '#F3D08B');
@@ -642,12 +646,12 @@ export const SkillBook: React.FC = () => {
           <div className="absolute inset-0 z-20 pointer-events-none">
             
             {/* ========================================================= */}
-            {/* TAB 1: SKILLS OVERLAY (Left 4x5 Icon Grid, Right 4 Windows) */}
+            {/* TAB 1: SKILLS OVERLAY (Left 4x6 Icon Grid, Right 4 Windows) */}
             {/* ========================================================= */}
             {activeTab === 'skills' && (
               <div className="w-full h-full relative pointer-events-none">
                 
-                {/* Left Page: 4x5 pixel-icon inventory aligned to the canvas slots */}
+                {/* Left Page: 4x6 pixel-icon inventory aligned to the canvas slots */}
                 <div
                   className="absolute pointer-events-auto"
                   style={{
@@ -674,7 +678,7 @@ export const SkillBook: React.FC = () => {
                           style={{
                             position: 'absolute',
                             left: `${(c * 15 / 62) * 100}%`,
-                            top: `${(r * 15 / 75) * 100}%`,
+                            top: `${(r * 12 / 75) * 100}%`,
                             width: `${(10 / 62) * 100}%`,
                             height: `${(10 / 75) * 100}%`,
                           }}
