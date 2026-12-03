@@ -5,6 +5,13 @@ import { assetUrl } from '../../utils/assetUrl';
 
 export type BookTab = 'skills' | 'experience' | 'education';
 
+interface InventorySlot {
+  name: string;
+  icon: string;
+  level: string;
+  desc: string;
+}
+
 interface RetroWindowsCardProps {
   title: string;
   items: string[];
@@ -156,44 +163,35 @@ export const SkillBook: React.FC = () => {
   const expTabCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const eduTabCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // 30 Inventory Skills for the 5x6 Grid
-  const inventorySlots = [
-    // Row 1
-    { name: 'Python', icon: assetUrl('assets/images/PythonLogo.png'), level: 'Expert (7 Yrs)', desc: 'FastAPI, PyTorch, OpenCV, Mistral fine-tuning' },
-    { name: 'JavaScript', icon: assetUrl('assets/images/JSLogo.png'), level: 'Expert (6 Yrs)', desc: 'ESNext, Canvas 2D/WebGL, reactive web applications' },
-    { name: 'HTML5', icon: assetUrl('assets/images/HTMLLogo.png'), level: 'Expert (7 Yrs)', desc: 'Semantic structure, Canvas, Audio, Web APIs' },
-    { name: 'CSS3', icon: assetUrl('assets/images/CSSLogo.png'), level: 'Expert (7 Yrs)', desc: 'Tailwind CSS, 3D Transforms, PBR Holo Shaders' },
-    { name: 'TypeScript', placeholder: 'TS', level: 'Expert (4 Yrs)', desc: 'Type-safe React 19, strict contracts & schemas' },
-    // Row 2
-    { name: 'C++', placeholder: 'C++', level: 'Advanced (3 Yrs)', desc: 'Systems programming, DSA, memory optimization' },
-    { name: 'Java', placeholder: 'JV', level: 'Advanced (4 Yrs)', desc: 'Oracle Certified, OOP architectures, GotGame instruction' },
-    { name: 'C#', placeholder: 'C#', level: 'Proficient (2 Yrs)', desc: 'Object-oriented programming, data structures' },
-    { name: 'FastAPI', placeholder: 'FA', level: 'Expert', desc: 'Asynchronous REST APIs, SSE streaming, Pydantic v2' },
-    { name: 'Flask', placeholder: 'FL', level: 'Expert', desc: 'Thread-safe REST services & OpenCV video streaming' },
-    // Row 3
-    { name: 'PyTorch', placeholder: 'PT', level: 'Advanced', desc: 'Deep learning models, CUDA training & optimization' },
-    { name: 'TensorFlow', placeholder: 'TF', level: 'Advanced', desc: 'Sequential Keras CNN models & GTSRB evaluation' },
-    { name: 'YOLOv8', placeholder: 'Y8', level: 'Expert', desc: 'Sub-millimeter PCB defect detection, OpenCV pipelines' },
-    { name: 'YOLOv3', placeholder: 'Y3', level: 'Advanced', desc: 'Darknet edge video feed detection & NMS filtering' },
-    { name: 'OpenCV', placeholder: 'CV', level: 'Expert', desc: 'Real-time frame filters, RTSP processing, image arrays' },
-    // Row 4
-    { name: 'MCP Protocol', placeholder: 'MCP', level: 'Expert', desc: 'Model Context Protocol schema-aware DB tools' },
-    { name: 'Google AP2', placeholder: 'AP2', level: 'Advanced', desc: 'Agent Payments Protocol verifiable purchase mandates' },
-    { name: 'Dify.ai', placeholder: 'DF', level: 'Expert', desc: 'ReAct agent orchestration, vector RAG pipelines' },
-    { name: 'Agentic RAG', placeholder: 'RAG', level: 'Expert', desc: 'Decoupled retrieval & policy document synthesis' },
-    { name: 'SSE Streaming', placeholder: 'SSE', level: 'Expert', desc: 'Server-Sent Events streaming client with retry backoff' },
-    // Row 5
-    { name: 'MongoDB', placeholder: 'MDB', level: 'Advanced', desc: 'Atlas clusters, JSON schema validation, audit logs' },
-    { name: 'SQLite', placeholder: 'SQL', level: 'Expert', desc: 'Thread-safe concurrent inspection session logging' },
-    { name: 'Docker', placeholder: 'DK', level: 'Advanced', desc: 'Containerized ML inference, microservice architecture' },
-    { name: 'AWS Cloud', placeholder: 'AWS', level: 'Certified', desc: 'AWS Certified Cloud Practitioner, EC2, S3, IAM' },
-    { name: 'Custom Hardware', placeholder: 'HW', level: '5 Builds', desc: 'High-performance AI workstation rigs & thermals' },
-    // Row 6
-    { name: 'Mistral 7B', placeholder: 'M7B', level: 'Advanced', desc: 'Local parameter-efficient LLM fine-tuning via QLoRA' },
-    { name: 'Unsloth AI', placeholder: 'UN', level: 'Advanced', desc: 'Fast Mistral 7B 4-bit QLoRA fine-tuning' },
-    { name: 'Next.js 16', placeholder: 'N16', level: 'Expert', desc: 'React 19, server components, command center UI' },
-    { name: 'React 19', placeholder: 'R19', level: 'Expert', desc: 'Modern reactive state, optimistic updates, canvas UI' },
-    { name: 'Git & GitHub', placeholder: 'GIT', level: 'Expert', desc: 'CI/CD workflows, open source, telemetry hooks' },
+  // Only skills with supplied pixel icons appear in the inventory.
+  const inventorySlots: InventorySlot[] = [
+    { name: 'TypeScript', icon: assetUrl('assets/images/skill-pixel-icons/typescript.png'), level: 'Expert (4 Yrs)', desc: 'Type-safe React 19, strict contracts & schemas' },
+    { name: 'C++', icon: assetUrl('assets/images/skill-pixel-icons/cpp.png'), level: 'Advanced (3 Yrs)', desc: 'Systems programming, DSA, memory optimization' },
+    { name: 'Java', icon: assetUrl('assets/images/skill-pixel-icons/java.png'), level: 'Advanced (4 Yrs)', desc: 'Oracle Certified, OOP architectures, GotGame instruction' },
+    { name: 'C#', icon: assetUrl('assets/images/skill-pixel-icons/csharp.png'), level: 'Proficient (2 Yrs)', desc: 'Object-oriented programming, data structures' },
+    { name: 'FastAPI', icon: assetUrl('assets/images/skill-pixel-icons/fastapi.png'), level: 'Expert', desc: 'Asynchronous REST APIs, SSE streaming, Pydantic v2' },
+    { name: 'Flask', icon: assetUrl('assets/images/skill-pixel-icons/flask.png'), level: 'Expert', desc: 'Thread-safe REST services & OpenCV video streaming' },
+    { name: 'PyTorch', icon: assetUrl('assets/images/skill-pixel-icons/pytorch.png'), level: 'Advanced', desc: 'Deep learning models, CUDA training & optimization' },
+    { name: 'TensorFlow', icon: assetUrl('assets/images/skill-pixel-icons/tensorflow.png'), level: 'Advanced', desc: 'Sequential Keras CNN models & GTSRB evaluation' },
+    { name: 'OpenCV', icon: assetUrl('assets/images/skill-pixel-icons/opencv.png'), level: 'Expert', desc: 'Real-time frame filters, RTSP processing, image arrays' },
+    { name: 'MCP Protocol', icon: assetUrl('assets/images/skill-pixel-icons/mcp.png'), level: 'Expert', desc: 'Model Context Protocol schema-aware DB tools' },
+    { name: 'Google AP2', icon: assetUrl('assets/images/skill-pixel-icons/google-ap2.png'), level: 'Advanced', desc: 'Agent Payments Protocol verifiable purchase mandates' },
+    { name: 'Dify.ai', icon: assetUrl('assets/images/skill-pixel-icons/dify.png'), level: 'Expert', desc: 'ReAct agent orchestration, vector RAG pipelines' },
+    { name: 'MongoDB', icon: assetUrl('assets/images/skill-pixel-icons/mongodb.png'), level: 'Advanced', desc: 'Atlas clusters, JSON schema validation, audit logs' },
+    { name: 'SQLite', icon: assetUrl('assets/images/skill-pixel-icons/sqlite.png'), level: 'Expert', desc: 'Thread-safe concurrent inspection session logging' },
+    { name: 'Docker', icon: assetUrl('assets/images/skill-pixel-icons/docker.png'), level: 'Advanced', desc: 'Containerized ML inference, microservice architecture' },
+    { name: 'AWS Cloud', icon: assetUrl('assets/images/skill-pixel-icons/aws.png'), level: 'Certified', desc: 'AWS Certified Cloud Practitioner, EC2, S3, IAM' },
+    { name: 'Unsloth AI', icon: assetUrl('assets/images/skill-pixel-icons/unsloth.png'), level: 'Advanced', desc: 'Fast Mistral 7B 4-bit QLoRA fine-tuning' },
+    { name: 'Next.js 16', icon: assetUrl('assets/images/skill-pixel-icons/nextjs.png'), level: 'Expert', desc: 'React 19, server components, command center UI' },
+    { name: 'React 19', icon: assetUrl('assets/images/skill-pixel-icons/react.png'), level: 'Expert', desc: 'Modern reactive state, optimistic updates, canvas UI' },
+    { name: 'Git & GitHub', icon: assetUrl('assets/images/skill-pixel-icons/git.png'), level: 'Expert', desc: 'CI/CD workflows, open source, telemetry hooks' },
+  ];
+
+  const skillSystems = [
+    { title: 'AI_VISION.EXE', items: ['Python · 7 years', 'YOLO', 'Mistral 7B · QLoRA', 'PyTorch · OpenCV', 'CNN · GTSRB (43 cls)'] },
+    { title: 'AGENT_PROTO.EXE', items: ['Model Context (MCP)', 'Google AP2 Mandates', 'ReAct Multi-Tool', 'Agentic RAG', 'SSE Streaming'] },
+    { title: 'BACKEND.EXE', items: ['JavaScript · ESNext', 'HTML5 · Canvas · APIs', 'CSS3 · Tailwind · 3D', 'Next.js 16 · React 19', 'TypeScript · C++ · Java · C#'] },
+    { title: 'DATA_INFRA.EXE', items: ['MongoDB Atlas Schema', 'Thread-Safe SQLite', 'Docker · ML Inference', 'AWS Cloud Practitioner', 'Custom Hardware · 5 PC Builds'] },
   ];
 
   useEffect(() => {
@@ -259,12 +257,12 @@ export const SkillBook: React.FC = () => {
     rect(78, 13, 4, 1, '#C89448');
     rect(79, 13, 2, 1, '#F7DC9B');
 
-    // 4. Centered 5x6 left inventory slots (x: 10..71, y: 16..90) for skills tab
+    // 4. Centered 4x5 left inventory slots (x: 10..65, y: 16..86) for skills tab
     if (activeTab === 'skills') {
-      for (let r = 0; r < 6; r++) {
-        for (let c = 0; c < 5; c++) {
-          const x = 10 + c * 13;
-          const y = 16 + r * 13;
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 4; c++) {
+          const x = 10 + c * 15;
+          const y = 16 + r * 15;
           rect(x, y, 10, 10, '#C89448');
           rect(x + 1, y + 1, 8, 8, '#DFB268');
           px(x, y, '#F3D08B');
@@ -507,11 +505,7 @@ export const SkillBook: React.FC = () => {
                     aria-describedby={`mobile-skill-tooltip-${idx}`}
                     className="group relative aspect-square min-w-0 border-2 border-[#C89448] bg-[#DFB368]/60 p-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#905210]"
                   >
-                    {slot.icon ? (
-                      <img src={slot.icon} alt="" className="h-full w-full object-contain" />
-                    ) : (
-                      <span className="font-display text-xs font-bold text-[#3b3628]">{slot.placeholder}</span>
-                    )}
+                    <img src={slot.icon} alt="" className="h-full w-full object-contain pixelated" />
                     <span className="absolute left-0 top-0 h-2 w-2 border-l-2 border-t-2 border-[#905210] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
                     <span className="absolute right-0 top-0 h-2 w-2 border-r-2 border-t-2 border-[#905210] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
                     <span className="absolute bottom-0 left-0 h-2 w-2 border-b-2 border-l-2 border-[#905210] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
@@ -541,12 +535,7 @@ export const SkillBook: React.FC = () => {
 
           {activeTab === 'skills' && mobilePage === 1 && (
             <div className="grid grid-cols-2 gap-3 pt-4">
-              {[
-                { title: 'AI_VISION.EXE', items: ['YOLOv8 Sub-mm AOI', 'Ollama Vision (Llava)', 'Mistral 7B QLoRA', 'PyTorch & OpenCV', 'CNN GTSRB (43 Cls)'] },
-                { title: 'AGENT_PROTO.EXE', items: ['Model Context (MCP)', 'Google AP2 Mandates', 'ReAct Multi-Tool (5-Iter)', 'Decoupled Agentic RAG', 'Typed SSE Streaming'] },
-                { title: 'BACKEND.EXE', items: ['FastAPI & Flask APIs', 'Next.js 16 & React 19', 'TypeScript & ESNext', 'C++, Java, C# Core', 'Tailwind CSS & Canvas'] },
-                { title: 'DATA_INFRA.EXE', items: ['MongoDB Atlas Schema', 'Thread-Safe SQLite', 'AWS Cloud Pract.', '5 AI PC Builds', 'OpenPyXL & ReportLab'] },
-              ].map(system => (
+              {skillSystems.map(system => (
                 <div key={system.title} className="min-w-0 border-2 border-[#46699C] bg-white/90 p-2 shadow-sm">
                   <h3 className="truncate bg-[#162E6E] px-1.5 py-1 font-mono text-[9px] font-bold text-white">
                     {system.title}
@@ -653,12 +642,12 @@ export const SkillBook: React.FC = () => {
           <div className="absolute inset-0 z-20 pointer-events-none">
             
             {/* ========================================================= */}
-            {/* TAB 1: SKILLS OVERLAY (Left 5x6 Grid, Right 4 Windows)    */}
+            {/* TAB 1: SKILLS OVERLAY (Left 4x5 Icon Grid, Right 4 Windows) */}
             {/* ========================================================= */}
             {activeTab === 'skills' && (
               <div className="w-full h-full relative pointer-events-none">
                 
-                {/* Left Page: Full 5x6 (30 Slots) Interactive Grid Mathematically Aligned to Canvas Slots */}
+                {/* Left Page: 4x5 pixel-icon inventory aligned to the canvas slots */}
                 <div
                   className="absolute pointer-events-auto"
                   style={{
@@ -670,8 +659,8 @@ export const SkillBook: React.FC = () => {
                 >
                   <div className="relative w-full h-full">
                     {inventorySlots.map((slot, idx) => {
-                      const r = Math.floor(idx / 5);
-                      const c = idx % 5;
+                      const r = Math.floor(idx / 4);
+                      const c = idx % 4;
                       return (
                         <button
                           type="button"
@@ -684,24 +673,18 @@ export const SkillBook: React.FC = () => {
                           aria-describedby={`skill-tooltip-${idx}`}
                           style={{
                             position: 'absolute',
-                            left: `${(c * 13 / 62) * 100}%`,
-                            top: `${(r * 13 / 75) * 100}%`,
+                            left: `${(c * 15 / 62) * 100}%`,
+                            top: `${(r * 15 / 75) * 100}%`,
                             width: `${(10 / 62) * 100}%`,
                             height: `${(10 / 75) * 100}%`,
                           }}
                           className="group relative overflow-visible rounded-none bg-[#272343]/55 border border-[#4a4378]/60 transition-colors flex items-center justify-center cursor-pointer p-0.5 sm:p-1 shadow-sm hover:z-40 focus-visible:z-40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#8fc3e8]"
                         >
-                          {slot.icon ? (
-                            <img
-                              src={slot.icon}
-                              alt={slot.name}
-                              className="w-[82%] h-[82%] max-w-9 max-h-9 object-contain group-hover:scale-105 group-focus-visible:scale-105 transition-transform"
-                            />
-                          ) : (
-                            <span className="text-[10px] sm:text-xs font-bold text-[#fbf1d4] group-hover:text-[#ff9a3c] transition-colors font-display select-none">
-                              {slot.placeholder}
-                            </span>
-                          )}
+                          <img
+                            src={slot.icon}
+                            alt=""
+                            className="w-[82%] h-[82%] max-w-9 max-h-9 object-contain pixelated group-hover:scale-105 group-focus-visible:scale-105 transition-transform"
+                          />
                           <span className="absolute left-0 top-0 w-2 h-2 border-l-2 border-t-2 border-[#ff9a3c] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
                           <span className="absolute right-0 top-0 w-2 h-2 border-r-2 border-t-2 border-[#ff9a3c] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
                           <span className="absolute left-0 bottom-0 w-2 h-2 border-l-2 border-b-2 border-[#ff9a3c] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none" />
@@ -739,46 +722,9 @@ export const SkillBook: React.FC = () => {
                   }}
                 >
                   <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5 h-full content-start">
-                    <RetroWindowsCard
-                      title="AI_VISION.EXE"
-                      items={[
-                        'YOLOv8 Sub-mm AOI',
-                        'Ollama Vision (Llava)',
-                        'Mistral 7B QLoRA',
-                        'PyTorch & OpenCV',
-                        'CNN GTSRB (43 Cls)',
-                      ]}
-                    />
-                    <RetroWindowsCard
-                      title="AGENT_PROTO.EXE"
-                      items={[
-                        'Model Context (MCP)',
-                        'Google AP2 Mandates',
-                        'ReAct Multi-Tool (5-Iter)',
-                        'Decoupled Agentic RAG',
-                        'Typed SSE Streaming',
-                      ]}
-                    />
-                    <RetroWindowsCard
-                      title="BACKEND.EXE"
-                      items={[
-                        'FastAPI & Flask APIs',
-                        'Next.js 16 & React 19',
-                        'TypeScript & ESNext',
-                        'C++, Java, C# Core',
-                        'Tailwind CSS & Canvas',
-                      ]}
-                    />
-                    <RetroWindowsCard
-                      title="DATA_INFRA.EXE"
-                      items={[
-                        'MongoDB Atlas Schema',
-                        'Thread-Safe SQLite',
-                        'AWS Cloud Pract.',
-                        '5 AI PC Builds',
-                        'OpenPyXL & ReportLab',
-                      ]}
-                    />
+                    {skillSystems.map(system => (
+                      <RetroWindowsCard key={system.title} title={system.title} items={system.items} />
+                    ))}
                   </div>
                 </div>
 
